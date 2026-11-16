@@ -6,7 +6,8 @@ At this juncture of classical electrodynamics, it is instructive to compare the 
 
 \begin{table}[htbp]
     \centering
-    \renewcommand{\arraystretch}{1.5}
+    \renewcommand{\arraystretch}{1.45}
+    \resizebox{\linewidth}{!}{%
     \begin{tabular}{|l|l|l|}
         \hline
         \rowcolor{ThmColor!12!white}
@@ -16,7 +17,8 @@ At this juncture of classical electrodynamics, it is instructive to compare the 
         \textbf{Integral Law} & $\displaystyle\oint_{\mathcal{S}} \bm{E}\cdot \dd{\bm{a}} = \frac{Q_{\text{enc}}}{\varepsilon_0}$ & $\displaystyle\oint_{\mathcal{P}} \bm{B}\cdot \dd{\bm{l}} = \mu_0 I_{\text{enc}}$ \\ \hline
         \textbf{Integral Force Law} & Coulomb's Law + Superposition & Biot--Savart Law + Superposition \\ \hline
         \textbf{Potential} & Scalar Potential $\varphi$: $\bm{E} = -\grad \varphi$ & Vector Potential $\bm{A}$: $\bm{B} = \curl \bm{A}$ \\ \hline
-    \end{tabular}
+    \end{tabular}%
+    }
     \caption{Symmetry and duality between electrostatic and magnetostatic fundamental laws.}
     \label{tab:electro_magneto_comparison}
 \end{table}
@@ -140,36 +142,71 @@ Figure~\ref{fig:magnetostatic_triangle} summarizes the structural relationships 
 
 \begin{figure}[htbp]
     \centering
-    \begin{tikzpicture}[>=Stealth, node distance=4.5cm, auto, thick]
-        % Define nodes
-        \node[circle, draw=ThmColor, fill=ThmColor!10, line width=1.5pt, minimum size=1.8cm, font=\Large\bfseries] (J) {$\bm{J}$};
-        \node[circle, draw=DefColor, fill=DefColor!10, line width=1.5pt, minimum size=1.8cm, font=\Large\bfseries, below left=3.5cm and 2.5cm of J] (A) {$\bm{A}$};
-        \node[circle, draw=ExColor, fill=ExColor!10, line width=1.5pt, minimum size=1.8cm, font=\Large\bfseries, below right=3.5cm and 2.5cm of J] (B) {$\bm{B}$};
+    \begin{tikzpicture}[>=Stealth, thick, scale=1.05]
+        % Node vertices
+        \coordinate (J_pos) at (0, 3.6);
+        \coordinate (A_pos) at (-4.2, -2.2);
+        \coordinate (B_pos) at (4.2, -2.2);
 
-        % Path J -> A
-        \draw[->, color=ThmColor, line width=1.2pt] (J) -- node[above left=2pt, align=center, text=black] {
-            $\bm{A}(\gr) = \dfrac{\mu_0}{4\pi}\displaystyle\int \dfrac{\bm{J}(\gr')}{\gr^*}\dd{\tau'}$
-        } (A);
+        % Vertex circles
+        \node[circle, draw=ThmColor, fill=ThmColor!12, line width=1.5pt, minimum size=1.65cm, font=\Large\bfseries] (J) at (J_pos) {$\bm{J}$};
+        \node[circle, draw=DefColor, fill=DefColor!12, line width=1.5pt, minimum size=1.65cm, font=\Large\bfseries] (A) at (A_pos) {$\bm{A}$};
+        \node[circle, draw=ExColor, fill=ExColor!12, line width=1.5pt, minimum size=1.65cm, font=\Large\bfseries] (B) at (B_pos) {$\bm{B}$};
 
-        % Path A -> J
-        \draw[->, dashed, color=DefColor, line width=1.1pt] ([xshift=4mm]A.north east) -- node[below right=-1pt, text=black] {
-            $\laplacian \bm{A} = -\mu_0 \bm{J}$
-        } ([xshift=-4mm]J.south west);
+        % -------------------------------------------------------------
+        % LEFT SIDE: J <--> A (Separated parallel outer/inner tracks)
+        % -------------------------------------------------------------
+        % Outer arrow: J -> A (Integral Poisson solution)
+        \draw[->, color=ThmColor, line width=1.2pt] 
+            ([xshift=-3.5mm, yshift=-1mm]J.south west) -- 
+            ([xshift=-3.5mm, yshift=2.5mm]A.north) 
+            node[midway, above left=1pt, align=center, text=black, font=\small] {
+                $\bm{A} = \dfrac{\mu_0}{4\pi}\displaystyle\int \dfrac{\bm{J}}{\gr^*}\dd{\tau'}$
+            };
 
-        % Path J -> B
-        \draw[->, color=ExColor, line width=1.2pt] (J) -- node[above right=2pt, align=center, text=black] {
-            $\bm{B}(\gr) = \dfrac{\mu_0}{4\pi}\displaystyle\int \dfrac{\bm{J}\times\hat{\gr}^*}{{\gr^*}^2}\dd{\tau'}$
-        } (B);
+        % Inner arrow: A -> J (Vector Laplacian)
+        \draw[->, dashed, color=DefColor, line width=1.1pt] 
+            ([xshift=2.5mm, yshift=3mm]A.north east) -- 
+            ([xshift=-1.5mm, yshift=-4mm]J.south) 
+            node[midway, below right=-1pt, text=black, font=\small] {
+                $\laplacian \bm{A} = -\mu_0 \bm{J}$
+            };
 
-        % Path B -> J
-        \draw[->, dashed, color=ThmColor, line width=1.1pt] ([xshift=-4mm]B.north west) -- node[below left=-1pt, text=black] {
-            $\curl \bm{B} = \mu_0 \bm{J},\;\div \bm{B} = 0$
-        } ([xshift=4mm]J.south east);
+        % -------------------------------------------------------------
+        % RIGHT SIDE: J <--> B (Separated parallel outer/inner tracks)
+        % -------------------------------------------------------------
+        % Outer arrow: J -> B (Biot-Savart Law)
+        \draw[->, color=ExColor, line width=1.2pt] 
+            ([xshift=3.5mm, yshift=-1mm]J.south east) -- 
+            ([xshift=3.5mm, yshift=2.5mm]B.north) 
+            node[midway, above right=1pt, align=center, text=black, font=\small] {
+                $\bm{B} = \dfrac{\mu_0}{4\pi}\displaystyle\int \dfrac{\bm{J}\times\hat{\gr}^*}{{\gr^*}^2}\dd{\tau'}$
+            };
 
-        % Path A -> B
-        \draw[->, color=ProofColor, line width=1.3pt] (A) -- node[below=4pt, text=black] {
-            $\bm{B} = \curl \bm{A} \quad (\div \bm{A} = 0)$
-        } (B);
+        % Inner arrow: B -> J (Ampère's law + div B = 0)
+        \draw[->, dashed, color=ThmColor, line width=1.1pt] 
+            ([xshift=-2.5mm, yshift=3mm]B.north west) -- 
+            ([xshift=1.5mm, yshift=-4mm]J.south) 
+            node[midway, below left=-1pt, align=center, text=black, font=\small] {
+                $\curl \bm{B} = \mu_0 \bm{J}$ \\ $\div \bm{B} = 0$
+            };
+
+        % -------------------------------------------------------------
+        % BASE: A <--> B (Separated parallel lower/upper tracks)
+        % -------------------------------------------------------------
+        % Upper track: A -> B (Curl)
+        \draw[->, color=ProofColor, line width=1.3pt] 
+            ([yshift=3.5mm]A.east) -- ([yshift=3.5mm]B.west) 
+            node[midway, above=2pt, text=black, font=\small] {
+                $\bm{B} = \curl \bm{A} \quad (\div \bm{A} = 0)$
+            };
+
+        % Lower track: B -> A (Integral reconstruction)
+        \draw[->, dashed, color=gray!75!black, line width=1.0pt] 
+            ([yshift=-3.5mm]B.west) -- ([yshift=-3.5mm]A.east) 
+            node[midway, below=2pt, text=black, font=\small] {
+                $\bm{A}(\gr) = \dfrac{1}{4\pi}\displaystyle\int \dfrac{\bm{B}(\gr')\times \hat{\gr}^*}{{\gr^*}^2}\dd{\tau'}$
+            };
     \end{tikzpicture}
     \caption{The magnetostatic relation triangle detailing differential and integral links among current source $\bm{J}$, vector potential $\bm{A}$, and magnetic flux density $\bm{B}$.}
     \label{fig:magnetostatic_triangle}

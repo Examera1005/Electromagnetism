@@ -1,0 +1,658 @@
+\section{Week 10 - Magnetic Fields in Matter II and Electromagnetic Induction}
+
+\subsection{Ampère's Law in Magnetized Materials}
+
+When a material is placed in a magnetic field or possesses permanent magnetic dipole moments, its macroscopic magnetization $\bm{M}$ generates effective bound currents throughout the volume and along the surface of the medium:
+\begin{equation}
+    \bm{J}_b = \curl \bm{M}, \qquad \bm{K}_b = \bm{M} \times \hat{\bm{n}},
+\end{equation}
+where $\hat{\bm{n}}$ is the outward unit normal to the boundary surface. Just as bound and free charges are separated in electrostatics to define the electric displacement $\bm{D}$, we partition the total macroscopic current density $\bm{J}$ into bound currents $\bm{J}_b$ (arising from the alignment of atomic dipoles) and free currents $\bm{J}_f$ (arising from the actual transport of conduction charges, e.g., driven by a battery):
+\begin{equation}
+    \bm{J} = \bm{J}_b + \bm{J}_f.
+\end{equation}
+
+Substituting this decomposition into the magnetostatic Ampère's law yields:
+\begin{equation}
+    \curl \bm{B} = \mu_0 \bm{J} = \mu_0 (\bm{J}_b + \bm{J}_f) = \mu_0 (\curl \bm{M} + \bm{J}_f).
+\end{equation}
+Rearranging the curl terms onto the left-hand side isolates the free current density on the right:
+\begin{equation}
+    \curl \left( \frac{1}{\mu_0}\bm{B} - \bm{M} \right) = \bm{J}_f.
+\end{equation}
+This motivates the introduction of the auxiliary magnetic field $\bm{H}$.
+
+\begin{definition}{Auxiliary Magnetic Field $\bm{H}$}{aux_H}
+The auxiliary magnetic field $\bm{H}$ (often called the magnetizing field, measured in $\mathrm{A/m}$) is defined at every point in space by
+\begin{equation}
+    \bm{H} \equiv \frac{1}{\mu_0}\bm{B} - \bm{M} \iff \bm{B} = \mu_0(\bm{H} + \bm{M}).
+\end{equation}
+\end{definition}
+
+\begin{theorem}{Ampère's Law for $\bm{H}$}{ampere_H}
+In terms of the auxiliary field $\bm{H}$, Ampère's law depends solely on the free currents:
+\begin{equation}
+    \curl \bm{H} = \bm{J}_f \qquad \text{(Differential form)},
+\end{equation}
+\begin{equation}
+    \oint_{\mathcal{C}} \bm{H} \cdot \dd{\bm{l}} = I_{f,\mathrm{enc}} \qquad \text{(Integral form)},
+\end{equation}
+where $I_{f,\mathrm{enc}} = \int_{\mathcal{S}} \bm{J}_f \cdot \dd{\bm{a}}$ is the total free current passing through any surface $\mathcal{S}$ bounded by the closed Amperian loop $\mathcal{C}$.
+\end{theorem}
+
+\begin{remark}[Fundamental Distinction Between $\bm{B}$ and $\bm{H}$]
+Although $\curl \bm{H} = \bm{J}_f$ mirrors $\curl \bm{B} = \mu_0 \bm{J}$, the two fields are not merely scaled versions of one another because their divergences differ fundamentally. While $\bm{B}$ is strictly solenoidal ($\div \bm{B} = 0$), taking the divergence of $\bm{H}$ yields:
+\begin{equation}
+    \div \bm{H} = \div \left( \frac{1}{\mu_0}\bm{B} - \bm{M} \right) = \frac{1}{\mu_0}\underbrace{(\div \bm{B})}_{0} - \div \bm{M} = -\div \bm{M}.
+\end{equation}
+Thus, spatial variations in magnetization act as sources and sinks ("magnetic charges") for $\bm{H}$. Consequently:
+\begin{itemize}
+    \item $\bm{J}_f = \bm{0}$ does \emph{not} imply $\bm{H} = \bm{0}$ (for example, inside and around a permanent bar magnet, $\bm{H}$ is non-zero even in the complete absence of free currents).
+    \item By Helmholtz's theorem, a vector field is uniquely determined only when both its curl and divergence are known. Ampère's law for $\bm{H}$ can only be used directly to compute $\bm{H}$ when the spatial symmetry of the \emph{entire} system (both free currents and magnetization) dictates the direction and spatial dependence of $\bm{H}$.
+\end{itemize}
+\end{remark}
+
+\begin{example}[Long Copper Rod Carrying a Free Current]
+\textbf{Problem:} A long straight copper rod of radius $R$ carries a uniformly distributed free current $I$ along its axis ($\hat{\bm{z}}$). Find $\bm{H}$ inside ($s < R$) and outside ($s > R$) the rod.
+
+\textbf{Solution:} Because the geometry is infinitely long and azimuthally symmetric around the $z$-axis, both $\bm{B}$ and $\bm{H}$ must point circumferentially along $\hat{\bm{\phi}}$ by the right-hand rule, and their magnitudes can depend only on the radial distance $s$. Copper is weakly diamagnetic, so its induced magnetization $\bm{M}$ opposes the field (pointing along $-\hat{\bm{\phi}}$), producing a bound volume current $\bm{J}_b$ antiparallel to $I$ and a bound surface current $\bm{K}_b$ parallel to $I$. Even without knowing the exact magnitude of $\bm{M}$, azimuthal symmetry allows us to apply Ampère's law for $\bm{H}$ directly on circular Amperian loops of radius $s$ centered on the axis.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+    % Left: Rod with Inner Amperian loop
+    \begin{scope}[shift={(-3.5,0)}]
+        \draw[thick, DefColor] (0,2.2) ellipse (1.1 and 0.32);
+        \draw[thick, DefColor] (-1.1,2.2) -- (-1.1,-1.8);
+        \draw[thick, DefColor] (1.1,2.2) -- (1.1,-1.8);
+        \draw[thick, DefColor, dashed] (1.1,-1.8) arc (0:180:1.1 and 0.32);
+        \draw[thick, DefColor] (-1.1,-1.8) arc (180:360:1.1 and 0.32);
+        
+        % Radius R
+        \draw[->, thick, DefColor] (0,2.2) -- (1.1,2.2) node[midway, above] {$R$};
+        
+        % Inner Amperian loop s < R
+        \draw[thick, ThmColor] (0,0.4) ellipse (0.65 and 0.19);
+        \draw[->, thick, ThmColor] (0,0.4) -- (0.65,0.4) node[midway, above] {$s$};
+        \fill[ThmColor] (0,0.4) circle (1.3pt);
+        
+        % Current I
+        \draw[->, very thick, ExColor] (0,-1.2) -- (0,-0.2) node[midway, right] {$I$};
+        \node[below] at (0,-2.3) {\small (a) Inner loop ($s < R$)};
+    \end{scope}
+
+    % Right: Rod with Outer Amperian loop and Field Directions
+    \begin{scope}[shift={(3.0,0)}]
+        \draw[thick, DefColor] (0,2.2) ellipse (0.85 and 0.25);
+        \draw[thick, DefColor] (-0.85,2.2) -- (-0.85,-1.8);
+        \draw[thick, DefColor] (0.85,2.2) -- (0.85,-1.8);
+        \draw[thick, DefColor, dashed] (0.85,-1.8) arc (0:180:0.85 and 0.25);
+        \draw[thick, DefColor] (-0.85,-1.8) arc (180:360:0.85 and 0.25);
+
+        % Outer Amperian loop s > R
+        \draw[thick, ThmColor, dashed] (1.75,0.2) arc (0:180:1.75 and 0.45);
+        \draw[thick, ThmColor] (-1.75,0.2) arc (180:360:1.75 and 0.45);
+        \draw[->, thick, ThmColor] (0,0.2) -- (1.75,0.2) node[pos=0.72, above] {$s$};
+        \fill[ThmColor] (0,0.2) circle (1.3pt);
+
+        % Current I and Bound currents
+        \draw[->, very thick, ExColor] (-0.3,-1.2) -- (-0.3,-0.2) node[midway, left] {$I$};
+        \draw[->, thick, PropColor] (0.35,-0.2) -- (0.35,-1.1) node[midway, left] {$\bm{J}_b$};
+        \draw[->, thick, PropColor] (1.02,-1.1) -- (1.02,-0.2) node[midway, right] {$\bm{K}_b$};
+
+        % B, M, H loops on top
+        \draw[->, thick, black] (-0.6,2.85) arc (190:350:0.6 and 0.16) node[right] {\scriptsize $\bm{B}, \bm{H}$};
+        \draw[->, thick, ProofColor] (0.6,3.25) arc (-10:-170:0.6 and 0.16) node[left] {\scriptsize $\bm{M}$};
+        \node[below] at (0,-2.3) {\small (b) Outer loop ($s > R$) \& currents};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{1. Inside the rod ($s < R$):} The uniform free current density is $J_f = \frac{I}{\pi R^2}$. The free current enclosed by a circle of radius $s$ is proportional to its area:
+\begin{equation}
+    I_{f,\mathrm{enc}} = J_f (\pi s^2) = \frac{I}{\pi R^2} \pi s^2 = \frac{I s^2}{R^2}.
+\end{equation}
+Applying Ampère's law gives:
+\begin{equation}
+    \oint \bm{H} \cdot \dd{\bm{l}} = H(2\pi s) = \frac{I s^2}{R^2} \implies \bm{H} = \frac{I s}{2\pi R^2}\hat{\bm{\phi}} \quad (s < R).
+\end{equation}
+(Inside the rod, $\bm{B}$ cannot be determined without knowing the constitutive relation between $\bm{M}$ and $\bm{H}$.)
+
+\textbf{2. Outside the rod ($s > R$):} The Amperian loop encloses the entire free current $I_{f,\mathrm{enc}} = I$:
+\begin{equation}
+    H(2\pi s) = I \implies \bm{H} = \frac{I}{2\pi s}\hat{\bm{\phi}} \quad (s > R).
+\end{equation}
+In empty space outside the rod, $\bm{M} = \bm{0}$, so $\bm{B} = \mu_0 \bm{H} = \frac{\mu_0 I}{2\pi s}\hat{\bm{\phi}}$, identical to an unmagnetized wire.
+\end{example}
+
+\begin{example}[Infinite Cylinder with Frozen-In Axial Magnetization]
+\textbf{Problem:} An infinitely long cylinder of radius $R$ carries a frozen-in magnetization $\bm{M} = k s \hat{\bm{z}}$, where $k$ is a constant and $s$ is the radial distance from the axis. There is no free current anywhere ($\bm{J}_f = \bm{0}$). Find $\bm{B}$ inside and outside the cylinder using two independent methods.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+    % Cylinder
+    \draw[thick, DefColor] (0,2.2) ellipse (1.35 and 0.35);
+    \draw[thick, DefColor] (-1.35,2.2) -- (-1.35,-2.0);
+    \draw[thick, DefColor] (1.35,2.2) -- (1.35,-2.0);
+    \draw[thick, DefColor, dashed] (1.35,-2.0) arc (0:180:1.35 and 0.35);
+    \draw[thick, DefColor] (-1.35,-2.0) arc (180:360:1.35 and 0.35);
+
+    % z-axis and R
+    \draw[->, thick, ThmColor] (0,0.5) -- (0,3.2) node[above] {$z$};
+    \draw[->, thick, ThmColor] (0,2.2) -- (1.35,2.2) node[midway, below] {$R$};
+
+    % Magnetization vector
+    \draw[->, very thick, ExColor] (0.55,2.45) -- (0.55,3.15) node[midway, right] {$\bm{M} = ks\hat{\bm{z}}$};
+
+    % Amperian rectangular loop straddling boundary
+    \draw[very thick, ProofColor] (0.65,-1.2) rectangle (2.15,0.8);
+    \draw[->, very thick, ProofColor] (0.65,-0.4) -- (0.65,0.1);
+    \draw[->, very thick, ProofColor] (2.15,0.1) -- (2.15,-0.4);
+    \node[left, ProofColor] at (0.65,-0.2) {\small $3$};
+    \node[right, ProofColor] at (2.15,-0.2) {\small $1$};
+    \node[above, ProofColor] at (1.4,0.8) {\small $2$};
+    \node[below, ProofColor] at (1.4,-1.2) {\small $4$};
+
+    % Distance s and length l
+    \draw[<->, thin] (0,-0.8) -- (0.65,-0.8) node[midway, above] {\scriptsize $s$};
+    \draw[<->, thin] (2.4,-1.2) -- (2.4,0.8) node[midway, right] {\small $l$};
+
+    % Bound current indicators
+    \node[PropColor] at (1.35, 1.3) {\small $\bm{K}_b = kR\hat{\bm{\phi}}$};
+    \node[PropColor] at (-0.65, -0.2) {\small $\bm{J}_b = -k\hat{\bm{\phi}}$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Method 1: Direct Calculation via Bound Currents} \\
+In cylindrical coordinates $(s, \phi, z)$, the curl of a vector field $\bm{A}$ is
+\begin{equation}
+    \curl \bm{A} = \left(\frac{1}{s}\pdv{A_z}{\phi} - \pdv{A_\phi}{z}\right)\hat{\bm{s}} + \left(\pdv{A_s}{z} - \pdv{A_z}{s}\right)\hat{\bm{\phi}} + \frac{1}{s}\left(\pdv{(s A_\phi)}{s} - \pdv{A_s}{\phi}\right)\hat{\bm{z}}.
+\end{equation}
+Since $\bm{M} = k s \hat{\bm{z}}$ has only a $z$-component depending on $s$, the bound volume current density is:
+\begin{equation}
+    \bm{J}_b = \curl \bm{M} = -\pdv{(ks)}{s}\hat{\bm{\phi}} = -k\hat{\bm{\phi}}.
+\end{equation}
+On the outer curved surface ($s = R$), the outward normal is $\hat{\bm{n}} = \hat{\bm{s}}$, giving the bound surface current density:
+\begin{equation}
+    \bm{K}_b = \bm{M}(R) \times \hat{\bm{n}} = (k R \hat{\bm{z}}) \times \hat{\bm{s}} = k R \hat{\bm{\phi}}.
+\end{equation}
+These azimuthal currents form a superposition of coaxial solenoids, so $\bm{B}$ points strictly along $\hat{\bm{z}}$ and vanishes as $s \to \infty$. A rectangular Amperian loop placed entirely outside the cylinder ($s > R$) encloses zero current, so $B(s)$ is constant outside and must therefore be $\bm{B} = \bm{0}$ for $s > R$. (Equivalently, the net bound current per unit axial length is $\int_0^R (-k)\dd{s} + kR = -kR + kR = 0$.)
+
+For $s < R$, consider the rectangular Amperian loop of height $l$ straddling the cylinder wall (sides 1, 2, 3, 4), oriented clockwise in the $sz$-plane (side 3 along $+\hat{\bm{z}}$, side 1 along $-\hat{\bm{z}}$) so that its area normal points along $+\hat{\bm{\phi}}$ by the right-hand rule. Sides 2 and 4 are perpendicular to $\bm{B}$, and on side 1 ($s > R$), $\bm{B} = \bm{0}$. Thus, only side 3 (at radius $s < R$) contributes:
+\begin{equation}
+    \oint \bm{B} \cdot \dd{\bm{l}} = B(s) l = \mu_0 I_{b,\mathrm{enc}}.
+\end{equation}
+The enclosed bound current sums the volume current through the inner area $l(R-s)$ and the surface current across height $l$:
+\begin{equation}
+    I_{b,\mathrm{enc}} = \int \bm{J}_b \cdot (\hat{\bm{\phi}}\,\dd{a}) + \int \bm{K}_b \cdot (\hat{\bm{\phi}}\,\dd{l}) = (-k)\bigl[l(R-s)\bigr] + (kR)l = -kRl + kls + kRl = kls.
+\end{equation}
+Therefore, $B(s) l = \mu_0 (k l s)$, yielding:
+\begin{equation}
+    \bm{B} = \begin{cases} \mu_0 k s \hat{\bm{z}} & \text{for } s < R, \\ \bm{0} & \text{for } s > R. \end{cases}
+\end{equation}
+
+\textbf{Method 2: Using Ampère's Law for $\bm{H}$} \\
+By cylindrical symmetry, $\bm{H}$ can only point along $\hat{\bm{z}}$ and must vanish at infinity. Applying $\oint \bm{H} \cdot \dd{\bm{l}} = I_{f,\mathrm{enc}}$ to the exact same rectangular loop gives:
+\begin{equation}
+    H(s) l = I_{f,\mathrm{enc}} = 0 \implies \bm{H} = \bm{0} \quad \text{everywhere.}
+\end{equation}
+Using $\bm{B} = \mu_0(\bm{H} + \bm{M}) = \mu_0 \bm{M}$, we immediately recover:
+\begin{equation}
+    \bm{B} = \begin{cases} \mu_0 k s \hat{\bm{z}} & \text{for } s < R, \\ \bm{0} & \text{for } s > R. \end{cases}
+\end{equation}
+\end{example}
+
+\subsection{Linear and Non-Linear Magnetic Media}
+
+In paramagnetic and diamagnetic materials, the magnetization disappears once the external field is removed. When the applied field is not excessively strong, the induced magnetization is directly proportional to $\bm{H}$.
+
+\begin{definition}{Linear Magnetic Media, Susceptibility, and Permeability}{linear_media}
+A material is called a \emph{linear magnetic medium} if its magnetization obeys the constitutive relation
+\begin{equation}
+    \bm{M} = \chi_m \bm{H},
+\end{equation}
+where the dimensionless proportionality constant $\chi_m$ is the \textbf{magnetic susceptibility}. Substituting this into $\bm{B} = \mu_0(\bm{H} + \bm{M})$ yields
+\begin{equation}
+    \bm{B} = \mu_0(1 + \chi_m)\bm{H} = \mu \bm{H},
+\end{equation}
+where $\mu \equiv \mu_0(1 + \chi_m)$ is the \textbf{magnetic permeability} of the medium, and $\mu_r \equiv 1 + \chi_m = \mu/\mu_0$ is the relative permeability.
+\end{definition}
+
+Key properties of linear magnetic media include:
+\begin{itemize}
+    \item \textbf{Paramagnets:} $\chi_m > 0$ (typically $10^{-5}$ to $10^{-3}$), slightly enhancing $\bm{B}$ ($\mu > \mu_0$).
+    \item \textbf{Diamagnets:} $\chi_m < 0$ (typically $\sim -10^{-5}$), slightly reducing $\bm{B}$ ($\mu < \mu_0$).
+    \item \textbf{Vacuum:} $\chi_m = 0$, so $\mu = \mu_0$ (the permeability of free space).
+    \item \textbf{Divergence of $\bm{H}$ in linear media:} Even in linear media, $\bm{H}$ is generally not divergence-free:
+    \begin{equation}
+        \div \bm{H} = \div \left( \frac{\bm{B}}{\mu} \right) = \frac{1}{\mu}\underbrace{(\div \bm{B})}_{0} + \bm{B} \cdot \grad \left(\frac{1}{\mu}\right) = \bm{B} \cdot \grad \left(\frac{1}{\mu}\right).
+    \end{equation}
+    Hence $\div \bm{H} \neq 0$ wherever $\mu$ varies spatially—most notably across the interface between two different media.
+    \item \textbf{Bound current in homogeneous linear media:} If $\chi_m$ is uniform throughout a region, then
+    \begin{equation}
+        \bm{J}_b = \curl \bm{M} = \curl(\chi_m \bm{H}) = \chi_m (\curl \bm{H}) = \chi_m \bm{J}_f.
+    \end{equation}
+    In particular, if there is no free current inside a homogeneous linear material ($\bm{J}_f = \bm{0}$), there is no bound volume current either ($\bm{J}_b = \bm{0}$); all bound current resides on the boundary surface.
+\end{itemize}
+
+\begin{example}[Infinite Solenoid Filled with a Linear Magnetic Material]
+\textbf{Problem:} An infinite solenoid with $n$ turns per unit length carrying a free current $I$ is filled with a homogeneous linear material of magnetic susceptibility $\chi_m$. Find $\bm{H}$, $\bm{B}$, and the bound surface current $\bm{K}_b$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+    % Solenoid cylinder
+    \draw[thick, DefColor] (0,2.2) ellipse (1.15 and 0.3);
+    \draw[thick, DefColor] (-1.15,2.2) -- (-1.15,-2.0);
+    \draw[thick, DefColor] (1.15,2.2) -- (1.15,-2.0);
+    \draw[thick, DefColor] (-1.15,-2.0) arc (180:360:1.15 and 0.3);
+    \draw[thick, DefColor, dashed] (1.15,-2.0) arc (0:180:1.15 and 0.3);
+
+    % Windings
+    \foreach \y in {-1.3, -0.4, 0.5, 1.4} {
+        \draw[thick, ThmColor, dashed] (1.15,\y) arc (0:180:1.15 and 0.25);
+        \draw[thick, ThmColor] (-1.15,\y) arc (180:360:1.15 and 0.25);
+        \draw[->, thick, ThmColor] (-0.1,\y-0.25) -- (0.1,\y-0.25);
+    }
+
+    % z-axis and phi direction
+    \draw[->, very thick, ThmColor] (0,1.8) -- (0,3.1) node[above] {$\hat{\bm{z}}$};
+    \draw[->, thick, ThmColor] (-0.5,-2.5) arc (210:330:0.6 and 0.2) node[midway, below] {$\hat{\bm{\phi}}$};
+
+    % Rectangular Amperian loop
+    \draw[very thick, ExColor] (0.5,-0.8) rectangle (1.85,0.9);
+    \draw[<->, thick, ExColor] (2.05,-0.8) -- (2.05,0.9) node[midway, right] {$l$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Solution:} By infinite cylindrical symmetry, $\bm{H}$ inside the solenoid points along $\hat{\bm{z}}$ and vanishes outside. Applying Ampère's law $\oint \bm{H} \cdot \dd{\bm{l}} = I_{f,\mathrm{enc}}$ to a rectangular loop of axial length $l$ straddling the solenoid wall (enclosing $N = n l$ turns):
+\begin{equation}
+    H l = N I = (n l) I \implies \bm{H} = n I \hat{\bm{z}}.
+\end{equation}
+Notice that $\bm{H}$ is completely independent of the core material. Since the core is linear, the magnetic field inside is:
+\begin{equation}
+    \bm{B} = \mu \bm{H} = \mu_0 (1 + \chi_m) n I \hat{\bm{z}}.
+\end{equation}
+Because $\bm{J}_f = \bm{0}$ inside the core, $\bm{J}_b = \chi_m \bm{J}_f = \bm{0}$. At the outer surface of the core ($\hat{\bm{n}} = \hat{\bm{s}}$), the bound surface current is:
+\begin{equation}
+    \bm{K}_b = \bm{M} \times \hat{\bm{n}} = \chi_m (\bm{H} \times \hat{\bm{s}}) = \chi_m (n I \hat{\bm{z}} \times \hat{\bm{s}}) = \chi_m n I \hat{\bm{\phi}}.
+\end{equation}
+For a paramagnet ($\chi_m > 0$), $\bm{K}_b$ flows in the same direction as the free current $I$, reinforcing $\bm{B}$; for a diamagnet ($\chi_m < 0$), $\bm{K}_b$ opposes $I$, slightly weakening $\bm{B}$.
+\end{example}
+
+\subsection{Ferromagnets and Magnetic Hysteresis}
+
+Unlike paramagnets and diamagnets, \textbf{ferromagnets} (such as iron, nickel, and cobalt) exhibit strong, non-linear magnetization that can persist even after the external magnetic field is turned off.
+
+\subsubsection{Microscopic Origin and Magnetic Domains}
+\begin{enumerate}
+    \item \textbf{Exchange Interaction (Quantum Mechanical Effect):} Ferromagnetism originates from the spins of unpaired electrons. Due to the Pauli exclusion principle combined with electrostatic Coulomb repulsion between overlapping electron wavefunctions on neighboring atoms, it is energetically favorable for adjacent atomic spins to align parallel to one another.
+    \item \textbf{Magnetic Domains:} Despite this local parallel alignment, a macroscopic piece of unmagnetized iron has zero net magnetization because it is divided into microscopic regions called \textbf{magnetic domains} (typically $10^{-4}$ to $10^{-1}\,\mathrm{cm}$ across, each containing billions of aligned atomic dipoles). In an unmagnetized sample, the magnetization vectors of different domains point in random directions, canceling out macroscopically.
+    \item \textbf{Response to an External Field:} When an external field $\bm{B}$ is applied, two processes occur: domains whose moments are already aligned with $\bm{B}$ grow at the expense of neighboring domains (domain wall motion), and at higher fields, the magnetization vectors within domains rotate toward $\bm{B}$.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+    % (a) Unmagnetized
+    \begin{scope}[shift={(-4.8,0)}]
+        \draw[thick, ThmColor] (-1.8,-0.7) rectangle (1.8,0.7);
+        \foreach \x/\y/\ang in {-1.3/0.35/45, -0.5/0.4/170, 0.3/0.35/-80, 1.2/0.3/135,
+                               -1.4/-0.3/-30, -0.6/-0.35/95, 0.2/-0.3/20, 1.1/-0.35/-150} {
+            \draw[->, thick, DefColor] (\x,\y) -- ++(\ang:0.45);
+        }
+        \node[below] at (0,-0.8) {\small (a) Unmagnetized ($\bm{M} = \bm{0}$)};
+    \end{scope}
+
+    % (b) Weakly magnetized
+    \begin{scope}[shift={(0,0)}]
+        \draw[thick, ThmColor] (-1.8,-0.7) rectangle (1.8,0.7);
+        \foreach \x/\y/\ang in {-1.3/0.35/15, -0.5/0.4/-10, 0.3/0.35/25, 1.2/0.3/0,
+                               -1.4/-0.3/-20, -0.6/-0.35/10, 0.2/-0.3/-35, 1.1/-0.35/15} {
+            \draw[->, thick, DefColor] (\x,\y) -- ++(\ang:0.45);
+        }
+        \node[below] at (0,-0.8) {\small (b) Weakly magnetized};
+    \end{scope}
+
+    % (c) Strongly magnetized (Saturation)
+    \begin{scope}[shift={(4.8,0)}]
+        \draw[thick, ThmColor] (-1.8,-0.7) rectangle (1.8,0.7);
+        \foreach \x/\y in {-1.3/0.35, -0.5/0.35, 0.3/0.35, 1.1/0.35,
+                           -1.3/-0.35, -0.5/-0.35, 0.3/-0.35, 1.1/-0.35} {
+            \draw[->, thick, DefColor] (\x,\y) -- ++(0:0.45);
+        }
+        \node[below] at (0,-0.8) {\small (c) Saturated ($\bm{M} = \bm{M}_{\mathrm{sat}}$)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{remark}[Curie Temperature]
+Thermal agitation competes with the exchange interaction. Above a sharp, material-specific critical temperature called the \textbf{Curie point} $T_C$ ($T_C \approx 770\,^\circ\mathrm{C}$ for iron), thermal fluctuations overcome the exchange coupling, and the material undergoes a phase transition from a ferromagnet to an ordinary paramagnet. Cooling the material below $T_C$ in zero external field restores the domain structure, though with randomly oriented domains so that net magnetization remains zero.
+\end{remark}
+
+\subsubsection{Magnetic Hysteresis Loop}
+Because domain wall motion involves pinning on crystal defects and internal friction, magnetization in a ferromagnet is irreversible and depends on the history of the sample—a phenomenon called \textbf{hysteresis} (from the Greek for "lag behind"). Consider cycling a free current $I$ (and thus $H$) in a coil wrapped around an initially unmagnetized iron core:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+    % Axes
+    \draw[->, thick] (-4.0,0) -- (4.2,0) node[right] {$I$ (or $H$)};
+    \draw[->, thick] (0,-2.8) -- (0,3.0) node[above] {$M$};
+
+    % Virgin curve a -> b
+    \draw[very thick, PropColor] (0,0) .. controls (0.8,0.2) and (1.3,1.8) .. (3.2,2.1);
+    \draw[->, very thick, PropColor] (1.1,0.95) -- (1.25,1.15);
+
+    % Upper branch b -> c -> d -> e
+    \draw[very thick, ThmColor] (3.2,2.1) .. controls (1.5,2.05) and (0.6,1.65) .. (0,1.35)
+        .. controls (-0.6,1.05) and (-0.95,0.45) .. (-1.15,0)
+        .. controls (-1.35,-0.55) and (-1.8,-1.85) .. (-3.2,-2.1);
+    \draw[->, very thick, ThmColor] (1.4,1.92) -- (1.2,1.87);
+    \draw[->, very thick, ThmColor] (-0.85,0.55) -- (-0.98,0.32);
+
+    % Lower branch e -> f -> g -> b
+    \draw[very thick, ExColor] (-3.2,-2.1) .. controls (-1.5,-2.05) and (-0.6,-1.65) .. (0,-1.35)
+        .. controls (0.6,-1.05) and (0.95,-0.45) .. (1.15,0)
+        .. controls (1.35,0.55) and (1.8,1.85) .. (3.2,2.1);
+    \draw[->, very thick, ExColor] (-1.4,-1.92) -- (-1.2,-1.87);
+    \draw[->, very thick, ExColor] (0.85,-0.55) -- (0.98,-0.32);
+
+    % Key points
+    \fill (0,0) circle (2pt) node[below right] {$a$};
+    \fill (3.2,2.1) circle (2.2pt) node[above right] {$b$ \small (Saturation)};
+    \fill (0,1.35) circle (2.2pt) node[above left] {$c$ \small (Remanence)};
+    \fill (-1.15,0) circle (2.2pt) node[above left] {$d$};
+    \fill (-3.2,-2.1) circle (2.2pt) node[below left] {$e$ \small (Saturation)};
+    \fill (0,-1.35) circle (2.2pt) node[below right] {$f$ \small (Remanence)};
+    \fill (1.15,0) circle (2.2pt) node[below right] {$g$};
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+    \item \textbf{$a \to b$ (Initial magnetization to saturation):} Starting from unmagnetized iron ($a$), increasing $I$ aligns the domains until virtually all atomic dipoles point along the field at point $b$ (\textbf{saturation magnetization}).
+    \item \textbf{$b \to c$ (Remanent magnetization):} Reducing $I$ back to zero does not return the sample to $a$. Many domains remain aligned, leaving a strong residual magnetization at $c$ (\textbf{remanence}). The iron is now a \textbf{permanent magnet}.
+    \item \textbf{$c \to d \to e$ (Coercivity and reverse saturation):} To demagnetize the sample ($M = 0$ at point $d$), a reverse current must be applied; the reverse field strength required at $d$ is the \textbf{coercivity}. Increasing the reverse current further drives the material to negative saturation at $e$.
+    \item \textbf{$e \to f \to g \to b$ (Completing the cycle):} Turning off the reverse current leaves a negative permanent magnet at $f$, and increasing positive current passes through $M = 0$ at $g$ back to positive saturation at $b$.
+\end{itemize}
+
+\subsection{Faraday's Experiments and Motional EMF}
+
+In 1831, Michael Faraday discovered that while a steady magnetic field produces no current in a stationary wire loop, an electric current is induced whenever the magnetic environment of the loop changes. Specifically, an electromotive force (emf) $\mathcal{E}$ appears in three distinct experimental setups:
+\begin{enumerate}
+    \item Moving a conducting loop through a region of static magnetic field.
+    \item Keeping the loop stationary while moving the magnet (the source of $\bm{B}$).
+    \item Keeping both the loop and the source stationary while varying the strength of $\bm{B}$ in time (e.g., via a variable current in a nearby coil).
+\end{enumerate}
+
+To understand the physical mechanism behind the first case, we must leave electrostatics behind. In a circuit driven by a non-electrostatic source (such as a battery or magnetic induction), the force per unit charge $\bm{f} = \bm{F}/q$ driving the current has a non-vanishing circulation around the closed circuit.
+
+\begin{definition}{Electromotive Force (emf)}{emf}
+The electromotive force $\mathcal{E}$ around a closed circuit $\mathcal{C}$ is the work done per unit charge by the total driving force $\bm{f}$ integrated around the loop:
+\begin{equation}
+    \mathcal{E} \equiv \oint_{\mathcal{C}} \bm{f} \cdot \dd{\bm{l}}.
+\end{equation}
+\end{definition}
+
+\subsubsection{Moving a Rigid Loop vs. Moving Part of a Circuit}
+Consider first a rigid rectangular conducting loop moving downward with velocity $\bm{v}$ completely inside a uniform magnetic field $\bm{B}$ pointing into the page ($\otimes$). Every charge carrier $q$ inside the wire experiences a magnetic Lorentz force per unit charge
+\begin{equation}
+    \bm{f}_{\mathrm{mag}} = \bm{v} \times \bm{B}.
+\end{equation}
+By the right-hand rule, $\bm{v} \times \bm{B}$ points to the right along both the top segment ($\bm{f}_1$) and the bottom segment ($\bm{f}_2$). Positive charges accumulate on the right side and negative charges on the left until an internal electrostatic field $\bm{E}_{\mathrm{es}}$ balances $\bm{f}_{\mathrm{mag}}$. Integrating around the closed loop, the rightward push along the top is exactly canceled by the rightward push along the bottom:
+\begin{equation}
+    \mathcal{E} = \oint_{\mathcal{C}} (\bm{v} \times \bm{B}) \cdot \dd{\bm{l}} = 0.
+\end{equation}
+No net current flows.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+    % Left: Rigid loop in uniform B
+    \begin{scope}[shift={(-4.2,0)}]
+        % Magnetic field crosses
+        \foreach \x in {-1.8,-0.9,0,0.9,1.8} {
+            \foreach \y in {-1.2,-0.4,0.4,1.2} {
+                \node[ProofColor!75] at (\x,\y) {$\times$};
+            }
+        }
+        % Loop
+        \draw[very thick, black] (-1.2,-0.6) rectangle (1.2,0.6);
+        % Forces f1, f2
+        \draw[->, very thick, ThmColor] (-0.3,0.8) -- (0.7,0.8) node[midway, above] {$\bm{f}_1$};
+        \draw[->, very thick, ThmColor] (-0.3,-0.4) -- (0.7,-0.4) node[midway, below] {$\bm{f}_2$};
+        % Charges
+        \node[ExColor, font=\bfseries] at (1.05,0.3) {$+$};
+        \node[ExColor, font=\bfseries] at (1.05,-0.3) {$+$};
+        \node[ThmColor, font=\bfseries] at (-1.05,0.3) {$-$};
+        \node[ThmColor, font=\bfseries] at (-1.05,-0.3) {$-$};
+        % Velocity v
+        \draw[->, very thick, ExColor] (0,-0.65) -- (0,-1.45) node[right] {$\bm{v}$};
+        \node[below] at (0,-1.7) {\small (a) Entire loop in uniform $\bm{B}$: $\mathcal{E} = 0$};
+    \end{scope}
+
+    % Right: Sliding bar on rails
+    \begin{scope}[shift={(3.2,0)}]
+        % Magnetic field crosses
+        \foreach \x in {-2.2,-1.4,-0.6,0.2,1.0,1.8} {
+            \foreach \y in {-1.2,-0.4,0.4,1.2} {
+                \node[ProofColor!75] at (\x,\y) {$\times$};
+            }
+        }
+        % Rails and resistor
+        \draw[very thick, DefColor] (-2.2,0.85) -- (1.4,0.85) -- (1.4,0.45);
+        \draw[very thick, DefColor] (1.4,-0.45) -- (1.4,-0.85) -- (-2.2,-0.85);
+        % Zigzag resistor
+        \draw[very thick, DefColor, decorate, decoration={zigzag, segment length=5pt, amplitude=2.5pt}] (1.4,0.45) -- (1.4,-0.45) node[midway, right=4pt] {$R$};
+
+        % Moving bar
+        \fill[ExColor!18] (-0.75,-0.95) rectangle (-0.45,0.95);
+        \draw[very thick, ExColor] (-0.75,-0.95) rectangle (-0.45,0.95);
+        \node[above] at (-0.6,0.95) {$b$};
+        \node[below] at (-0.6,-0.95) {$a$};
+        \node[ExColor, font=\bfseries] at (-0.6,0.55) {$+$};
+        \node[ThmColor, font=\bfseries] at (-0.6,-0.55) {$-$};
+
+        % Velocity v
+        \draw[->, very thick, ExColor] (-0.4,0) -- (0.35,0) node[above] {$\bm{v}$};
+
+        % Dimensions l and x
+        \draw[<->, thick, PropColor] (-1.8,-0.85) -- (-1.8,0.85) node[midway, left] {$l$};
+        \draw[<->, thick, ThmColor] (-0.6,-1.35) -- (1.4,-1.35) node[midway, below] {$x$};
+        \node[below] at (-0.2,-1.85) {\small (b) Sliding bar on stationary rails: $\mathcal{E} = Blv$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Now consider moving \emph{only part} of the circuit: a conducting bar of length $l$ slides to the right at speed $v$ along two stationary, frictionless rails connected by a resistor $R$, in a uniform field $\bm{B}$ into the page. Let $x$ be the distance from the bar to the resistor, so $\dv{x}{t} = -v$. Inside the moving bar, $\bm{f}_{\mathrm{mag}} = \bm{v} \times \bm{B}$ pushes positive charges upward toward $b$. Because the rails and resistor are stationary, there is no opposing magnetic force along the rest of the circuit. Integrating around the loop (from $a$ to $b$ along the bar) yields the \textbf{motional emf}:
+\begin{equation}
+    \mathcal{E} = \oint_{\mathcal{C}} (\bm{v} \times \bm{B}) \cdot \dd{\bm{l}} = \int_a^b v B \, \dd{l} = B l v.
+\end{equation}
+(Any electrostatic field $\bm{E}_{\mathrm{es}}$ created by charge separation satisfies $\oint \bm{E}_{\mathrm{es}} \cdot \dd{\bm{l}} = 0$ and contributes nothing to $\mathcal{E}$.)
+
+We can relate this directly to the \textbf{magnetic flux} through the loop, defined as
+\begin{equation}
+    \Phi_B \equiv \int_{\mathcal{S}} \bm{B} \cdot \dd{\bm{a}}.
+\end{equation}
+Choosing $\dd{\bm{a}}$ into the page (parallel to $\bm{B}$), the flux at position $x$ is $\Phi_B = B l x$. Differentiating with respect to time gives:
+\begin{equation}
+    \dv{\Phi_B}{t} = B l \dv{x}{t} = -B l v = -\mathcal{E} \implies \mathcal{E} = -\dv{\Phi_B}{t}.
+\end{equation}
+
+\subsection{The Flux Rule for Motional EMF}
+
+\begin{theorem}{Flux Rule for Motional EMF}{flux_rule}
+Whenever a closed conducting loop moves or deforms arbitrarily through a static (possibly non-uniform) magnetic field $\bm{B}$, the induced motional emf around the loop is equal to minus the rate of change of magnetic flux through it:
+\begin{equation}
+    \mathcal{E} = -\dv{\Phi_B}{t}.
+\end{equation}
+\end{theorem}
+
+\begin{proofbox}[General Proof of the Flux Rule]
+Consider an arbitrary closed loop $\mathcal{C}_1$ at time $t$ moving and deforming into $\mathcal{C}_2$ at time $t + \dd{t}$, where each line element $\dd{\bm{l}}$ of the wire moves with local velocity $\bm{v}$. Because $\div \bm{B} = 0$, the net magnetic flux out of the closed volume formed by the surface $\mathcal{S}(t)$ at time $t$, the surface $\mathcal{S}(t+\dd{t})$ at time $t+\dd{t}$, and the swept ribbon $\mathcal{S}_{\mathrm{ribbon}}$ must vanish:
+\begin{equation}
+    \Phi_B(t+\dd{t}) - \Phi_B(t) + \int_{\mathrm{ribbon}} \bm{B} \cdot \dd{\bm{a}}_{\mathrm{out}} = 0.
+\end{equation}
+By the right-hand rule, an element of the ribbon spanned by $\dd{\bm{l}}$ and displacement $\bm{v}\,\dd{t}$ has outward area vector $\dd{\bm{a}}_{\mathrm{out}} = (\dd{\bm{l}} \times \bm{v})\,\dd{t} = -(\bm{v} \times \dd{\bm{l}})\,\dd{t}$. Hence,
+\begin{equation}
+    \dd{\Phi}_B = \Phi_B(t+\dd{t}) - \Phi_B(t) = \oint_{\mathcal{C}} \bm{B} \cdot (\bm{v} \times \dd{\bm{l}})\,\dd{t} \implies \dv{\Phi_B}{t} = \oint_{\mathcal{C}} \bm{B} \cdot (\bm{v} \times \dd{\bm{l}}).
+\end{equation}
+Now let $\bm{u}$ be the drift velocity of the charge carriers \emph{along} the wire (so $\bm{u} \parallel \dd{\bm{l}}$). The total velocity of a charge in the lab frame is $\bm{w} = \bm{v} + \bm{u}$. Since $\bm{u} \times \dd{\bm{l}} = \bm{0}$, we have $\bm{v} \times \dd{\bm{l}} = \bm{w} \times \dd{\bm{l}}$. Using the scalar triple product identity $\bm{B} \cdot (\bm{w} \times \dd{\bm{l}}) = -(\bm{w} \times \bm{B}) \cdot \dd{\bm{l}}$:
+\begin{equation}
+    \dv{\Phi_B}{t} = -\oint_{\mathcal{C}} (\bm{w} \times \bm{B}) \cdot \dd{\bm{l}} = -\oint_{\mathcal{C}} \bm{f}_{\mathrm{mag}} \cdot \dd{\bm{l}} = -\mathcal{E}.
+\end{equation}
+Rearranging gives $\mathcal{E} = -\dv{\Phi_B}{t}$.
+\end{proofbox}
+
+\begin{remark}[When the Flux Rule Fails]
+The flux rule for motional emf is a consequence of the Lorentz force law applied to a \emph{single, continuous} closed loop of wire (which may stretch or deform smoothly). It can fail if the circuit topology changes discontinuously via switches or sliding contacts with multiple paths. For example, if a stationary circuit in a uniform static $\bm{B}$ field flips a switch from terminal $a$ to terminal $b$, changing the enclosed area abruptly without moving any conductor through the magnetic field, $\Phi_B$ changes, yet no charge experiences a $\bm{v} \times \bm{B}$ force and $\mathcal{E} = 0$.
+\end{remark}
+
+\subsection{Lenz's Law and Physical Interpretation}
+
+The minus sign in $\mathcal{E} = -\dv{\Phi_B}{t}$ is codified in \textbf{Lenz's Law}:
+\begin{quote}
+    \emph{The induced current flows in a direction such that the magnetic field it generates opposes the change in magnetic flux that produced it.}
+\end{quote}
+
+\subsubsection{Mechanical Resistance ("Electromagnetic Inertia")}
+In the sliding-bar example (where the bar moves to the right at speed $v$ into a field $\bm{B}$ pointing into the page), the enclosed area $l x$ shrinks, so the inward magnetic flux decreases. To oppose this decrease, the induced current $I = \mathcal{E}/R = Blv/R$ flows \textbf{clockwise} (upward through the moving bar) so as to produce an additional magnetic field pointing into the page.
+
+However, an upward current $I$ in the bar inside an inward field $\bm{B}$ experiences a magnetic braking force:
+\begin{equation}
+    \bm{F}_{\mathrm{brake}} = I (\bm{l} \times \bm{B}) = I \bigl(l\hat{\bm{y}} \times (-B\hat{\bm{z}})\bigr) = -I l B \hat{\bm{x}} = -\frac{B^2 l^2 v}{R}\hat{\bm{x}}.
+\end{equation}
+This force opposes the velocity $\bm{v}$ of the bar. To keep the bar moving at constant speed $v$, an external mechanical agent must supply power $P_{\mathrm{mech}} = F_{\mathrm{ext}} v = \frac{B^2 l^2 v^2}{R}$, which exactly equals the electrical power dissipated as Joule heat in the resistor, $P_{\mathrm{elec}} = I^2 R = \mathcal{E}^2/R$. Thus, Lenz's law is a direct manifestation of \textbf{energy conservation}.
+
+\begin{example}[The Jumping Ring Demonstration]
+A conducting aluminum ring rests atop a vertical solenoid. Before the solenoid is energized, $\Phi_{\mathrm{ring}} = 0$. When current is switched on in the solenoid, an upward magnetic field $\bm{B}$ rapidly builds up through the ring, creating an upward flux increase ($\dv{\Phi_B}{t} > 0$). By Lenz's law, an induced current circulates in the ring to generate a downward magnetic field opposing this increase—meaning the ring's current runs in the \emph{opposite} azimuthal direction to the solenoid's current. Because antiparallel currents repel magnetically (and the diverging fringe field of the solenoid has a radial component $B_s$ producing an upward Lorentz force $I_{\mathrm{ring}} (2\pi R) B_s$), the ring is launched upward into the air.
+\end{example}
+
+\begin{example}[Deforming a Square Loop into a Rhombus]
+\textbf{Problem:} A square conducting loop of side length $l$ and total resistance $R$ lies in a uniform magnetic field $\bm{B}$ pointing into the page. During a time interval $\Delta t$, two opposite corners are pulled outward, deforming the square into a rhombus with interior angle $\theta$. Find the magnitude and direction of the average induced current.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+    % Field background
+    \foreach \x in {-3.5,-2.5,-1.5,-0.5,0.5,1.5,2.5,3.5} {
+        \foreach \y in {-1.2,-0.4,0.4,1.2} {
+            \node[ProofColor!65] at (\x,\y) {$\times$};
+        }
+    }
+    % Initial Square
+    \draw[very thick, ThmColor] (-3.0,-0.8) rectangle (-1.4,0.8);
+    \node[left, ThmColor] at (-3.0,0) {$l$};
+    \node[below, ThmColor] at (-2.2,-0.8) {$l$};
+    \node[below] at (-2.2,-1.4) {\small Initial: $A_i = l^2$};
+
+    % Arrow
+    \draw[->, very thick, black] (-0.7,0) -- (0.4,0) node[midway, above] {$\Delta t$};
+
+    % Final Rhombus
+    \draw[very thick, ExColor] (1.0,-0.6) -- (2.6,-0.6) -- (3.4,0.6) -- (1.8,0.6) -- cycle;
+    \draw[thick, ExColor] (1.45,-0.6) arc (0:56:0.45) node[midway, right=1pt] {\scriptsize $\theta$};
+    \node[below, ExColor] at (1.8,-0.6) {$l$};
+    \node[below] at (2.2,-1.4) {\small Final: $A_f = l^2 \sin\theta$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Solution:} Choose the area normal $\hat{\bm{n}}$ to point \emph{out of the page} (so by the right-hand rule, counterclockwise current is positive and clockwise current is negative). Since $\bm{B} = -B\hat{\bm{z}}$, the magnetic flux is $\Phi_B = -B A$. The initial area is $A_i = l^2$, and the area of a rhombus of side $l$ and angle $\theta$ is $A_f = |\bm{l}_1 \times \bm{l}_2| = l^2 \sin\theta$. The average induced emf is:
+\begin{equation}
+    \mathcal{E}_{\mathrm{avg}} = -\frac{\Delta \Phi_B}{\Delta t} = -\frac{-B(A_f - A_i)}{\Delta t} = B \frac{l^2 \sin\theta - l^2}{\Delta t} = -\frac{B l^2 (1 - \sin\theta)}{\Delta t}.
+\end{equation}
+Since $\sin\theta < 1$, $\mathcal{E}_{\mathrm{avg}} < 0$, confirming that the average induced current flows \textbf{clockwise} (generating an inward field to compensate for the lost inward flux) with magnitude:
+\begin{equation}
+    I_{\mathrm{avg}} = \frac{|\mathcal{E}_{\mathrm{avg}}|}{R} = \frac{B l^2 (1 - \sin\theta)}{R \Delta t}.
+\end{equation}
+\end{example}
+
+\subsection{Faraday's Law of Electromagnetic Induction}
+
+Returning to Faraday's three experiments:
+\begin{enumerate}
+    \item \textbf{Loop moves, magnet fixed:} $\mathcal{E} = -\dv{\Phi_B}{t}$, driven by the magnetic Lorentz force $\bm{f}_{\mathrm{mag}} = \bm{v} \times \bm{B}$.
+    \item \textbf{Magnet moves, loop fixed:} Because only relative motion matters, the exact same emf $\mathcal{E} = -\dv{\Phi_B}{t}$ is observed. However, since the charges in the stationary wire have $\bm{v} = \bm{0}$, the magnetic force $\bm{F}_B = q(\bm{v} \times \bm{B})$ is strictly zero.
+    \item \textbf{Both fixed, $\bm{B}(t)$ varies in time:} Again $\mathcal{E} = -\dv{\Phi_B}{t}$ is observed with stationary charges.
+\end{enumerate}
+
+The force pushing stationary charges around the wire in Experiments 2 and 3 is an \textbf{electric field} $\bm{E}$: \emph{a time-varying magnetic field induces a non-conservative electric field}.
+
+\begin{theorem}{Faraday's Law of Induction}{faraday_law}
+A changing magnetic field induces an electric field $\bm{E}$ whose circulation around any stationary closed curve $\mathcal{C}$ equals minus the rate of change of magnetic flux through any surface $\mathcal{S}$ bounded by $\mathcal{C}$:
+\begin{equation}
+    \oint_{\mathcal{C}} \bm{E} \cdot \dd{\bm{l}} = -\dv{\Phi_B}{t} = -\int_{\mathcal{S}} \pdv{\bm{B}}{t} \cdot \dd{\bm{a}} \qquad \text{(Integral form)}.
+\end{equation}
+Applying Stokes' theorem $\oint_{\mathcal{C}} \bm{E} \cdot \dd{\bm{l}} = \int_{\mathcal{S}} (\curl \bm{E}) \cdot \dd{\bm{a}}$ for an arbitrary surface $\mathcal{S}$ yields the local differential law:
+\begin{equation}
+    \curl \bm{E} = -\pdv{\bm{B}}{t} \qquad \text{(Differential form)}.
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Universal Flux Rule]
+Combining motional emf and transformer (induced-$\bm{E}$) emf, whenever the magnetic flux $\Phi_B = \int_{\mathcal{S}(t)} \bm{B}(\bm{r}, t) \cdot \dd{\bm{a}}$ through a closed conducting loop changes—whether because the loop moves, $\bm{B}$ varies in time, or both—the total emf around the loop is governed by the single unified equation
+\begin{equation}
+    \mathcal{E} = -\dv{\Phi_B}{t}.
+\end{equation}
+While the underlying mechanisms of the two contributions appear distinct in a given inertial frame (magnetic Lorentz force vs. induced electric field), Special Relativity reveals that $\bm{E}$ and $\bm{B}$ are components of a single electromagnetic field tensor that transform into one another under Lorentz boosts.
+\end{remark}
+
+\subsection{The Induced Electric Field and the Quasistatic Approximation}
+
+In electrostatics ($\pdv{\bm{B}}{t} = \bm{0}$), the electric field is curl-free ($\curl \bm{E} = \bm{0}$). When $\bm{B}$ varies in time and no free charges are present ($\rho = 0$), the induced electric field satisfies:
+\begin{equation}
+    \div \bm{E} = 0, \qquad \curl \bm{E} = -\pdv{\bm{B}}{t}.
+\end{equation}
+This is mathematically identical to magnetostatics:
+\begin{equation}
+    \div \bm{B} = 0, \qquad \curl \bm{B} = \mu_0 \bm{J}.
+\end{equation}
+Under the formal correspondence $\bm{B} \leftrightarrow \bm{E}$ and $\mu_0 \bm{J} \leftrightarrow -\pdv{\bm{B}}{t}$, we obtain the Biot--Savart analogue for the induced electric field:
+\begin{equation}
+    \bm{E}(\bm{r}, t) = -\frac{1}{4\pi} \int \frac{\pdv{\bm{B}(\bm{r}', t)}{t} \times \hat{\bm{\imath}}}{\imath^2} \, \dd{\tau'} = -\frac{1}{4\pi} \pdv{}{t} \int \frac{\bm{B}(\bm{r}', t) \times \hat{\bm{\imath}}}{\imath^2} \, \dd{\tau'}, \qquad \bm{\imath} = \bm{r} - \bm{r}',
+\end{equation}
+and whenever high symmetry (cylindrical, planar, or toroidal) is present, we can compute $\bm{E}$ directly from Faraday's integral law $\oint \bm{E} \cdot \dd{\bm{l}} = -\dv{\Phi_B}{t}$, just as we use Ampère's law in magnetostatics.
+
+\begin{remark}[The Quasistatic Regime]
+Applying magnetostatic formulas to time-dependent problems relies on the \textbf{quasistatic approximation}: we neglect the finite propagation speed of electromagnetic waves (ignoring Maxwell's displacement current $\mu_0 \varepsilon_0 \pdv{\bm{E}}{t}$ in Ampère's law). This approximation is valid provided the characteristic timescale $T$ over which $\bm{B}$ varies is much longer than the light-travel time across the system of size $L$ ($L \ll c T$).
+\end{remark}
+
+\begin{example}[Induced Electric Field Inside a Uniform Time-Varying Magnetic Field]
+\textbf{Problem:} A uniform magnetic field $\bm{B}(t) = B(t)\hat{\bm{z}}$ fills a cylindrical region of radius $R$. Find the induced electric field $\bm{E}(s, t)$ inside ($s < R$) and outside ($s > R$) the cylinder.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+    % Shaded cylinder cross-section (top view)
+    \fill[ThmColor!10] (0,0) circle (1.7);
+    \draw[thick, ThmColor] (0,0) circle (1.7);
+    \draw[->, thick, ThmColor] (0,0) -- (150:1.7) node[midway, below left] {$R$};
+
+    % Dots representing B(t) out of page
+    \foreach \r in {0.55, 1.15} {
+        \foreach \ang in {0, 45, 90, 135, 180, 225, 270, 315} {
+            \fill[ThmColor] (\ang:\r) circle (1.3pt);
+        }
+    }
+    \fill[ThmColor] (0,0) circle (1.5pt);
+    \node[ThmColor, above right] at (45:1.75) {$\bm{B}(t) = B(t)\hat{\bm{z}}$ (out of page)};
+
+    % Amperian/Faraday loop of radius s < R
+    \draw[very thick, ExColor, dashed] (0,0) circle (0.95);
+    \draw[->, very thick, ExColor] (0,0) -- (25:0.95) node[midway, below right] {$s$};
+    % Clockwise E arrows (assuming dB/dt > 0)
+    \draw[->, very thick, ExColor] (90:0.95) arc (90:55:0.95);
+    \draw[->, very thick, ExColor] (270:0.95) arc (270:235:0.95);
+    \node[ExColor, left] at (180:1.0) {$\bm{E}$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Solution:} By cylindrical symmetry around the $z$-axis (analogous to a straight wire carrying a uniform current density $\bm{J}$), the induced electric field $\bm{E}$ is purely circumferential ($\hat{\bm{\phi}}$) and depends only on $s$. Choose a circular loop of radius $s$ concentric with the axis, oriented counterclockwise (area normal $+\hat{\bm{z}}$):
+\begin{equation}
+    \oint \bm{E} \cdot \dd{\bm{l}} = E(s)(2\pi s) = -\dv{\Phi_B}{t}.
+\end{equation}
+
+\textbf{1. Inside the field region ($s < R$):} The enclosed flux is $\Phi_B = B(t)(\pi s^2)$, so
+\begin{equation}
+    E(s)(2\pi s) = -\pi s^2 \dv{B}{t} \implies \bm{E}(s, t) = -\frac{s}{2}\dv{B}{t}\hat{\bm{\phi}} \quad (s < R).
+\end{equation}
+If $B(t)$ is increasing ($\dv{B}{t} > 0$), $\bm{E}$ circulates \textbf{clockwise} ($-\hat{\bm{\phi}}$) when viewed from above.
+
+\textbf{2. Outside the field region ($s > R$):} The entire magnetic flux is confined within radius $R$, so $\Phi_B = B(t)(\pi R^2)$, giving
+\begin{equation}
+    E(s)(2\pi s) = -\pi R^2 \dv{B}{t} \implies \bm{E}(s, t) = -\frac{R^2}{2s}\dv{B}{t}\hat{\bm{\phi}} \quad (s > R).
+\end{equation}
+Even though $\bm{B} = \bm{0}$ for $s > R$, a non-zero circulating electric field exists outside the cylinder whenever $\dv{B}{t} \neq 0$.
+\end{example}
