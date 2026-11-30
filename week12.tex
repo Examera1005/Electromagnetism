@@ -1,0 +1,1025 @@
+\section{Week 12 -- Maxwell's Equations and Electromagnetic Waves}
+
+% =========================================================================
+% PART I: MAXWELL'S EQUATIONS (LECTURE 21)
+% =========================================================================
+\subsection{Maxwell's Equations and the Displacement Current}
+
+\subsubsection{Mathematical Inconsistency in the Pre-Maxwell Equations}
+
+Before considering full electrodynamics, the fundamental laws of electricity and magnetism that we have established specify the divergence and curl of the electric field $\bm{E}$ and magnetic field $\bm{B}$:
+\begin{align}
+    \text{(i)} \quad & \div{\bm{E}} = \frac{\rho}{\epsilon_0} && \text{(Gauss's law)}, \label{eq:pre_gauss_e} \\
+    \text{(ii)} \quad & \div{\bm{B}} = 0 && \text{(Gauss's law for magnetism / no magnetic monopoles)}, \label{eq:pre_gauss_b} \\
+    \text{(iii)} \quad & \curl{\bm{E}} = -\pdv{\bm{B}}{t} && \text{(Faraday's law)}, \label{eq:pre_faraday} \\
+    \text{(iv)} \quad & \curl{\bm{B}} = \mu_0 \bm{J} && \text{(Ampère's law in magnetostatics)}. \label{eq:pre_ampere}
+\end{align}
+
+Although each equation is well-supported in its original regime, equations \eqref{eq:pre_gauss_e}--\eqref{eq:pre_ampere} contain a fundamental mathematical contradiction when fields vary in time. A fundamental vector calculus identity states that the divergence of any curl is identically zero: $\div(\curl{\bm{A}}) = 0$. Let us test equations \eqref{eq:pre_faraday} and \eqref{eq:pre_ampere} against this identity:
+\begin{itemize}
+    \item \textbf{Testing Faraday's law:} Assuming $\bm{B}$ is sufficiently smooth so that spatial and temporal derivatives commute,
+    \[
+        \div(\curl{\bm{E}}) = \div\left(-\pdv{\bm{B}}{t}\right) = -\pdv{}{t}(\div{\bm{B}}) = 0,
+    \]
+    which is automatically satisfied by virtue of \eqref{eq:pre_gauss_b}.
+    \item \textbf{Testing Ampère's law:} Taking the divergence of \eqref{eq:pre_ampere} yields
+    \[
+        \div(\curl{\bm{B}}) = \mu_0 (\div{\bm{J}}).
+    \]
+    Since the left-hand side is identically zero, Ampère's law forces $\div{\bm{J}} = 0$.
+\end{itemize}
+
+In \emph{magnetostatics}, currents are steady and $\div{\bm{J}} = 0$ holds everywhere. However, in general electrodynamics, local conservation of electric charge is expressed by the \textbf{continuity equation}:
+\begin{equation}
+    \div{\bm{J}} = -\pdv{\rho}{t}.
+\end{equation}
+Whenever charge accumulates or depletes in some region ($\pdv{\rho}{t} \neq 0$), we have $\div{\bm{J}} \neq 0$, rendering \eqref{eq:pre_ampere} mathematically inconsistent.
+
+\subsubsection{The Charging Capacitor Paradox}
+
+The prototypical physical system where currents are non-steady and charge piles up is a charging parallel-plate capacitor. Consider the integral form of magnetostatic Ampère's law, obtained via Stokes's theorem:
+\[
+    \oint_C \bm{B} \cdot \dd{\bm{l}} = \iint_S (\curl{\bm{B}}) \cdot \dd{\bm{a}} = \mu_0 I_{\text{enc}},
+\]
+where $S$ is \emph{any} open surface bounded by the closed Amperian loop $C$.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[c]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.85, >=Stealth]
+            % Wires
+            \draw[thick] (0,0) -- (0,2.8) -- (2.2,2.8);
+            \draw[thick] (3.0,2.8) -- (5.5,2.8) -- (5.5,0);
+            \draw[thick] (0,0) -- (1.6,0);
+            \draw[thick] (3.6,0) -- (5.5,0);
+
+            % Resistor
+            \draw[thick, fill=RemColor!15] (1.6,-0.3) rectangle (3.6,0.3);
+            \node at (2.6,0) {$R$};
+
+            % Parallel plate capacitor (3D ellipses)
+            \draw[thick, fill=ThmColor!10] (2.2,2.8) ellipse (0.35 and 1.15);
+            \draw[thick, fill=ThmColor!10] (3.0,2.8) ellipse (0.35 and 1.15);
+            % Re-draw right wire entering center of right plate
+            \draw[thick] (3.0,2.8) -- (5.5,2.8);
+            \fill (3.0,2.8) circle (1.5pt);
+
+            % Flat Amperian Surface S1 and Loop C
+            \draw[thick, PropColor, fill=PropColor!20, fill opacity=0.6] (4.3,2.8) ellipse (0.28 and 0.72);
+            \draw[thick, PropColor, ->] (4.3,2.08) arc (-90:-30:0.28 and 0.72);
+            \node[PropColor, below] at (4.3,2.0) {$C$};
+            \node[PropColor, above] at (4.3,3.55) {$S_1$};
+
+            % Magnetic field loop around wire
+            \draw[thick, ExColor, ->] (4.9,3.3) arc (100:420:0.18 and 0.45);
+            \node[ExColor, below] at (4.9,2.35) {$\bm{B}$};
+
+            % Current arrows
+            \draw[thick, ->] (0.5,3.05) -- (1.3,3.05) node[midway, above] {$I$};
+            \draw[thick, ->] (5.75,2.1) -- (5.75,1.2) node[midway, right] {$I$};
+        \end{tikzpicture}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.85, >=Stealth]
+            % Left wire and plate
+            \draw[line width=5pt, black!80] (0,1.5) -- (2.2,1.5);
+            \draw[line width=5pt, black!80] (2.2,0.1) -- (2.2,2.9);
+            % Right plate and wire
+            \draw[line width=5pt, black!80] (3.2,0.1) -- (3.2,2.9);
+            \draw[line width=5pt, black!80] (3.2,1.5) -- (5.6,1.5);
+
+            % Conduction current arrows inside wires/plates
+            \draw[white, thick, ->] (0.4,1.5) -- (1.0,1.5);
+            \draw[white, thick, ->] (1.3,1.5) -- (1.9,1.5);
+            \draw[white, thick, ->] (3.6,1.5) -- (4.2,1.5);
+            \draw[white, thick, ->] (4.6,1.5) -- (5.2,1.5);
+            \draw[thick, ->] (0.2,1.85) -- (1.0,1.85) node[midway, above] {$I$};
+            \draw[thick, ->] (4.7,1.85) -- (5.5,1.85) node[midway, above] {$I$};
+
+            % Electric field lines in the gap
+            \foreach \y in {0.5, 1.0, 1.5, 2.0, 2.5} {
+                \draw[DefColor, thick, ->] (2.38,\y) -- (3.02,\y);
+            }
+            \node[DefColor, above] at (2.7,2.95) {$\bm{E}(t)$};
+
+            % Amperian loop C (cross-section dots)
+            \fill[PropColor] (4.3,2.35) circle (2.5pt);
+            \fill[PropColor] (4.3,0.65) circle (2.5pt);
+            \node[PropColor, right] at (4.35,0.65) {$C$};
+
+            % Flat surface S1
+            \draw[PropColor, thick, dashed] (4.3,0.65) -- (4.3,2.35);
+            \node[PropColor, right] at (4.32,2.05) {$S_1$};
+
+            % Balloon surface S2 passing through the gap
+            \draw[ExColor, thick, dashed]
+                (4.3,2.35) .. controls (3.6,2.5) and (3.5,3.4) .. (2.7,3.4)
+                -- (2.7,-0.4)
+                .. controls (3.5,-0.4) and (3.6,0.5) .. (4.3,0.65);
+            \node[ExColor, above right] at (3.4,3.15) {$S_2$};
+        \end{tikzpicture}
+    \end{minipage}
+    \caption{The charging capacitor paradox. \textbf{Left:} Circuit with resistor $R$, charging current $I$, and Amperian loop $C$ around the wire. \textbf{Right:} Cross-sectional view showing two surfaces bounded by the same loop $C$: the flat disk $S_1$ is pierced by the conduction current $I$, whereas the balloon-shaped surface $S_2$ passes between the capacitor plates where no conduction current flows, only a time-varying electric field $\bm{E}(t)$.}
+    \label{fig:capacitor_paradox}
+\end{figure}
+
+As illustrated in Figure~\ref{fig:capacitor_paradox}, consider two surfaces bounded by the same loop $C$:
+\begin{enumerate}
+    \item \textbf{Flat surface $S_1$:} Pierced directly by the wire, so $I_{\text{enc}} = I$, giving $\oint_C \bm{B} \cdot \dd{\bm{l}} = \mu_0 I$.
+    \item \textbf{Balloon surface $S_2$:} Deformed to pass through the empty gap between the capacitor plates. No free charges cross the gap, so $I_{\text{enc}} = 0$, giving $\oint_C \bm{B} \cdot \dd{\bm{l}} = 0$.
+\end{enumerate}
+Because $\oint_C \bm{B} \cdot \dd{\bm{l}}$ depends solely on the loop $C$ and cannot take two different values simultaneously, magnetostatic Ampère's law must be missing a term that is non-zero in the capacitor gap even when $\bm{J} = \bm{0}$. Equivalently, for non-steady currents, the notion of ``current enclosed by a loop'' is ill-defined unless the missing term is accounted for.
+
+\subsubsection{Fixing Ampère's Law: Maxwell's Displacement Current}
+
+To resolve the contradiction, Maxwell postulated an additional vector field $\bm{F}$ in Ampère's law:
+\begin{equation}
+    \curl{\bm{B}} = \mu_0 \bm{J} + \bm{F}.
+\end{equation}
+Imposing the mathematical identity $\div(\curl{\bm{B}}) = 0$ yields:
+\[
+    \mu_0 (\div{\bm{J}}) + \div{\bm{F}} = 0 \implies \div{\bm{F}} = -\mu_0 (\div{\bm{J}}) = \mu_0 \pdv{\rho}{t},
+\]
+where we invoked the continuity equation $\div{\bm{J}} = -\pdv{\rho}{t}$. Now we eliminate $\rho$ using Gauss's law \eqref{eq:pre_gauss_e} by taking its partial time derivative:
+\[
+    \pdv{}{t}(\div{\bm{E}}) = \div\left(\pdv{\bm{E}}{t}\right) = \frac{1}{\epsilon_0}\pdv{\rho}{t} \implies \pdv{\rho}{t} = \epsilon_0 \div\left(\pdv{\bm{E}}{t}\right).
+\]
+Substituting this into our condition for $\div{\bm{F}}$ gives
+\[
+    \div{\bm{F}} = \mu_0 \epsilon_0 \div\left(\pdv{\bm{E}}{t}\right).
+\]
+Strictly speaking, this determines $\bm{F}$ only up to an arbitrary divergence-free (solenoidal) vector field. Choosing the simplest solution—subsequently confirmed experimentally by Heinrich Hertz's discovery of electromagnetic waves—we set
+\[
+    \bm{F} = \mu_0 \epsilon_0 \pdv{\bm{E}}{t}.
+\]
+
+\begin{definition}{Displacement Current Density}{disp_current}
+    The \textbf{displacement current density} $\bm{J}_d$ is defined as
+    \[
+        \bm{J}_d \equiv \epsilon_0 \pdv{\bm{E}}{t}.
+    \]
+    With this definition, the \textbf{Ampère--Maxwell law} takes the differential and integral forms:
+    \[
+        \curl{\bm{B}} = \mu_0 \bm{J} + \mu_0 \epsilon_0 \pdv{\bm{E}}{t} = \mu_0 (\bm{J} + \bm{J}_d),
+    \]
+    \[
+        \oint_C \bm{B} \cdot \dd{\bm{l}} = \mu_0 I_{\text{enc}} + \mu_0 \epsilon_0 \iint_S \pdv{\bm{E}}{t} \cdot \dd{\bm{a}} = \mu_0 \left( I_{\text{enc}} + \epsilon_0 \dv{\Phi_E}{t} \right).
+    \]
+\end{definition}
+
+\begin{remark}[Physical Meaning and Role of $\bm{J}_d$]
+    Despite its historical name, $\bm{J}_d$ is \emph{not} a physical flow of electric charges. Rather, it represents the fact that \textbf{a time-varying electric field induces a magnetic field}, providing the exact theoretical counterpart to Faraday's law (where a time-varying magnetic field induces an electric field).
+    \begin{itemize}
+        \item In magnetostatics ($\pdv{\bm{E}}{t} = \bm{0}$), $\bm{J}_d = \bm{0}$ and ordinary Ampère's law is recovered.
+        \item In circuits containing capacitors, the displacement current $I_d = \iint \bm{J}_d \cdot \dd{\bm{a}}$ ``continues'' the conduction current across the insulating gap, ensuring the validity of Kirchhoff's current law at every node.
+    \end{itemize}
+\end{remark}
+
+\paragraph{Resolution of the Capacitor Paradox.}
+For closely spaced parallel plates of area $A$ carrying charge $\pm Q(t)$, the uniform electric field in the gap has magnitude $E = \frac{\sigma}{\epsilon_0} = \frac{Q}{\epsilon_0 A}$, so
+\[
+    \pdv{E}{t} = \frac{1}{\epsilon_0 A}\dv{Q}{t} = \frac{I}{\epsilon_0 A}.
+\]
+Evaluating the integral Ampère--Maxwell law on the two surfaces of Figure~\ref{fig:capacitor_paradox}:
+\begin{itemize}
+    \item On the flat surface $S_1$: $\bm{E} \approx \bm{0}$ outside the capacitor and $I_{\text{enc}} = I$, so $\oint_C \bm{B} \cdot \dd{\bm{l}} = \mu_0 I$.
+    \item On the balloon surface $S_2$: $I_{\text{enc}} = 0$, while the electric flux integral over the plate area $A$ gives
+    \[
+        \mu_0 \epsilon_0 \iint_{S_2} \pdv{\bm{E}}{t} \cdot \dd{\bm{a}} = \mu_0 \epsilon_0 \left(\frac{I}{\epsilon_0 A}\right) A = \mu_0 I.
+    \]
+\end{itemize}
+Both surfaces yield the exact same circulation $\mu_0 I$, completely resolving the inconsistency.
+
+\begin{example}[Magnetic Field Inside a Charging RC Circuit Capacitor]
+    Consider a series $RC$ circuit connected to a DC voltage source $V_b$ (Figure~\ref{fig:rc_circuit}). The capacitor consists of closely spaced circular plates of radius $a$. At $t = 0$, the switch $S$ is closed with the capacitor initially uncharged. Find the magnetic field $\bm{B}(r,t)$ between the plates at a radial distance $r < a$ from the symmetry axis.
+
+    \begin{center}
+        \begin{tikzpicture}[scale=0.95, >=Stealth]
+            % Circuit loop
+            \draw[thick] (0,0) -- (0,1.2);
+            \draw[thick] (0,1.6) -- (0,2.8) -- (1.8,2.8);
+            \draw[thick] (2.8,2.8) -- (4.5,2.8) -- (4.5,2.0);
+            \draw[thick] (4.5,0.8) -- (4.5,0) -- (2.45,0);
+            \draw[thick] (2.05,0) -- (0,0);
+
+            % Capacitor plates
+            \draw[thick] (-0.55,1.2) -- (0.55,1.2);
+            \draw[thick] (-0.55,1.6) -- (0.55,1.6);
+            \node[left] at (-0.65,1.4) {$C$};
+
+            % Switch S
+            \fill (1.8,2.8) circle (2pt);
+            \fill (2.8,2.8) circle (2pt);
+            \draw[thick] (1.8,2.8) -- (2.65,3.3);
+            \node[above] at (2.25,3.25) {$S$};
+
+            % Resistor R (using decorations.pathmorphing)
+            \draw[thick, decorate, decoration={zigzag, segment length=6pt, amplitude=3.5pt}] (4.5,2.0) -- (4.5,0.8);
+            \node[right] at (4.7,1.4) {$R$};
+
+            % Battery V_b
+            \draw[thick] (2.05,-0.45) -- (2.05,0.45);
+            \draw[line width=2pt] (2.45,-0.25) -- (2.45,0.25);
+            \node[below] at (2.25,-0.5) {$V_b$};
+        \end{tikzpicture}
+        \captionof{figure}{Series $RC$ charging circuit with DC voltage source $V_b$, switch $S$, capacitor $C$, and resistor $R$.}
+        \label{fig:rc_circuit}
+    \end{center}
+
+    \textbf{Solution:}
+    \begin{enumerate}
+        \item \emph{Electric field between the plates:} Neglecting fringing effects, the electric field is uniform and axial:
+        \[
+            E(t) = \frac{\sigma(t)}{\epsilon_0} = \frac{Q(t)}{\epsilon_0 A} = \frac{Q(t)}{\epsilon_0 \pi a^2}.
+        \]
+        \item \emph{Displacement current density:} Differentiating with respect to time gives
+        \[
+            J_d(t) = \epsilon_0 \pdv{E}{t} = \frac{1}{\pi a^2} \dv{Q}{t} = \frac{I(t)}{\pi a^2}.
+        \]
+        \item \emph{Charging current in an $RC$ circuit:} For an initially uncharged capacitor connected to $V_b$, the current decays exponentially with time constant $\tau = RC$:
+        \[
+            I(t) = \frac{V_b}{R} e^{-t/(RC)} \implies J_d(t) = \frac{V_b}{\pi a^2 R} e^{-t/(RC)}.
+        \]
+        \item \emph{Magnetic field via the Ampère--Maxwell law:} By cylindrical symmetry, $\bm{B}$ is purely azimuthal ($\bm{B} = B(r,t)\hat{\bm{\phi}}$). Choosing a circular Amperian loop of radius $r < a$ centered on the axis inside the gap (where $I_{\text{enc}} = 0$):
+        \[
+            \oint \bm{B} \cdot \dd{\bm{l}} = \mu_0 \iint \bm{J}_d \cdot \dd{\bm{a}} \implies B(r,t)(2\pi r) = \mu_0 J_d(t) (\pi r^2).
+        \]
+        Solving for $B(r,t)$ yields
+        \[
+            B(r,t) = \frac{\mu_0 r}{2} J_d(t) = \frac{\mu_0 r V_b}{2\pi a^2 R} e^{-t/(RC)}.
+        \]
+    \end{enumerate}
+    Notice that $B(r,t)$ grows linearly with $r$ (just like the magnetic field inside a cylindrical wire carrying a uniform current) and decays exponentially to zero as the capacitor becomes fully charged ($t \to \infty$).
+\end{example}
+
+\subsubsection{Complete Set of Maxwell's Equations}
+
+Incorporating the displacement current completes the fundamental equations of classical electrodynamics. Together with the \textbf{Lorentz force law},
+\begin{equation}
+    \bm{F} = q(\bm{E} + \bm{v} \times \bm{B}),
+\end{equation}
+they encapsulate the entirety of classical electromagnetism.
+
+\begin{theorem}{Maxwell's Equations in Vacuum / Microscopic Form}{maxwell_micro}
+    In terms of total charge density $\rho$ and total current density $\bm{J}$, Maxwell's equations are:
+    \begin{center}
+        \renewcommand{\arraystretch}{1.9}
+        \begin{tabular}{lll}
+            \textbf{Law} & \textbf{Differential Form} & \textbf{Integral Form} \\
+            \hline
+            (i) Gauss's law & $\div{\bm{E}} = \dfrac{\rho}{\epsilon_0}$ & $\displaystyle\oiint_S \bm{E} \cdot \dd{\bm{a}} = \frac{Q_{\text{enc}}}{\epsilon_0}$ \\
+            (ii) Gauss's law for $\bm{B}$ & $\div{\bm{B}} = 0$ & $\displaystyle\oiint_S \bm{B} \cdot \dd{\bm{a}} = 0$ \\
+            (iii) Faraday's law & $\curl{\bm{E}} + \pdv{\bm{B}}{t} = \bm{0}$ & $\displaystyle\oint_C \bm{E} \cdot \dd{\bm{l}} = -\dv{\Phi_B}{t}$ \\
+            (iv) Ampère--Maxwell law & $\curl{\bm{B}} - \mu_0 \epsilon_0 \pdv{\bm{E}}{t} = \mu_0 \bm{J}$ & $\displaystyle\oint_C \bm{B} \cdot \dd{\bm{l}} = \mu_0 I_{\text{enc}} + \mu_0 \epsilon_0 \dv{\Phi_E}{t}$
+        \end{tabular}
+    \end{center}
+\end{theorem}
+
+Writing the differential equations with all field terms on the left and all source terms ($\rho, \bm{J}$) on the right emphasizes that charges and currents are the ultimate sources of $\bm{E}$ and $\bm{B}$. Physically, the four laws state:
+\begin{enumerate}
+    \item[(i)] Electric flux through a closed surface is proportional to the enclosed electric charge.
+    \item[(ii)] Net magnetic flux through any closed surface is zero (no magnetic monopoles exist).
+    \item[(iii)] A time-varying magnetic flux induces a circulating electric field.
+    \item[(iv)] Both electric currents and time-varying electric fluxes induce a circulating magnetic field.
+\end{enumerate}
+
+% =========================================================================
+% MAXWELL'S EQUATIONS IN VACUUM
+% =========================================================================
+\subsection{Maxwell's Equations in Vacuum and the Wave Equation}
+
+In empty space free of charges and currents ($\rho = 0$, $\bm{J} = \bm{0}$), Maxwell's equations reduce to a remarkably symmetric system of coupled first-order partial differential equations:
+\begin{align}
+    \div{\bm{E}} &= 0, & \curl{\bm{E}} &= -\pdv{\bm{B}}{t}, \label{eq:vac_1} \\
+    \div{\bm{B}} &= 0, & \curl{\bm{B}} &= \mu_0 \epsilon_0 \pdv{\bm{E}}{t}. \label{eq:vac_2}
+\end{align}
+Apart from the minus sign in Faraday's law and the constant $\mu_0 \epsilon_0$, the fields $\bm{E}$ and $\bm{B}$ play symmetric roles: a changing $\bm{E}$ generates $\bm{B}$, which in turn changes and regenerates $\bm{E}$.
+
+\begin{proposition}{Electromagnetic Wave Equations in Vacuum}{em_wave_eq}
+    In vacuum, both the electric field $\bm{E}$ and the magnetic field $\bm{B}$ satisfy the three-dimensional homogeneous wave equation:
+    \[
+        \nabla^2 \bm{E} = \mu_0 \epsilon_0 \pdv[2]{\bm{E}}{t}, \qquad \nabla^2 \bm{B} = \mu_0 \epsilon_0 \pdv[2]{\bm{B}}{t},
+    \]
+    corresponding to waves propagating at the speed of light:
+    \[
+        c = \frac{1}{\sqrt{\mu_0 \epsilon_0}} \approx 3.00 \times 10^8\text{ m/s}.
+    \]
+\end{proposition}
+
+\begin{proofbox}[Uncoupling Maxwell's Equations]
+    To uncouple the equations, we take the curl of Faraday's law in \eqref{eq:vac_1} and apply the vector identity $\curl(\curl{\bm{A}}) = \grad(\div{\bm{A}}) - \nabla^2 \bm{A}$:
+    \[
+        \curl(\curl{\bm{E}}) = \grad(\underbrace{\div{\bm{E}}}_{=0}) - \nabla^2 \bm{E} = -\nabla^2 \bm{E}.
+    \]
+    On the right-hand side, exchanging spatial and temporal derivatives and substituting the Ampère--Maxwell law \eqref{eq:vac_2} gives:
+    \[
+        \curl\left(-\pdv{\bm{B}}{t}\right) = -\pdv{}{t}(\curl{\bm{B}}) = -\pdv{}{t}\left(\mu_0 \epsilon_0 \pdv{\bm{E}}{t}\right) = -\mu_0 \epsilon_0 \pdv[2]{\bm{E}}{t}.
+    \]
+    Equating both sides yields $\nabla^2 \bm{E} = \mu_0 \epsilon_0 \pdv[2]{\bm{E}}{t}$.
+
+    Repeating the exact same steps starting from the curl of $\curl{\bm{B}} = \mu_0 \epsilon_0 \pdv{\bm{E}}{t}$:
+    \[
+        -\nabla^2 \bm{B} = \curl(\curl{\bm{B}}) = \mu_0 \epsilon_0 \pdv{}{t}(\curl{\bm{E}}) = \mu_0 \epsilon_0 \pdv{}{t}\left(-\pdv{\bm{B}}{t}\right) = -\mu_0 \epsilon_0 \pdv[2]{\bm{B}}{t},
+    \]
+    which gives $\nabla^2 \bm{B} = \mu_0 \epsilon_0 \pdv[2]{\bm{B}}{t}$. Comparing both results with the standard wave equation $\nabla^2 f = \frac{1}{v^2}\pdv[2]{f}{t}$, we identify the propagation speed $v = (\mu_0 \epsilon_0)^{-1/2} = c$.
+\end{proofbox}
+
+% =========================================================================
+% MAXWELL'S EQUATIONS IN MATTER
+% =========================================================================
+\subsection{Maxwell's Equations in Matter and Boundary Conditions}
+
+\subsubsection{Polarization Current and Macroscopic Sources}
+
+Inside material media, it is convenient to separate \emph{free} charges and currents ($\rho_f, \bm{J}_f$) from \emph{bound} charges and currents produced by electric polarization $\bm{P}$ and magnetization $\bm{M}$. In static situations, we already know that:
+\[
+    \rho_b = -\div{\bm{P}}, \qquad \bm{J}_b = \curl{\bm{M}}.
+\]
+When the fields vary in time, however, a changing electric polarization $\bm{P}(t)$ causes bound charges to shift microscopically, producing a real macroscopic current known as the \textbf{polarization current} $\bm{J}_p$.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=1.0, >=Stealth]
+        % Curved cylinder representing a polarized volume element
+        \draw[thick, fill=DefColor!8] (0,0) ellipse (0.35 and 0.9);
+        \draw[thick] (0,0.9) .. controls (1.2,1.15) and (2.2,1.2) .. (3.2,1.15);
+        \draw[thick] (0,-0.9) .. controls (1.2,-0.65) and (2.2,-0.6) .. (3.2,-0.65);
+        \draw[thick] (3.2,-0.65) arc (-90:90:0.35 and 0.9);
+
+        % Polarization arrow inside
+        \draw[very thick, DefColor, ->] (1.6,0.35) .. controls (2.1,0.45) .. (2.7,0.45);
+        \node[DefColor, left] at (1.55,0.35) {$\bm{P}$};
+
+        % Labels for bound surface charges and cross-sectional area
+        \draw[->] (-1.1,0.1) -- (-0.1,0.1);
+        \node[left] at (-1.1,0.1) {$\dd{a}_\perp$};
+        \node[below] at (0,-1.0) {$-\sigma_b$};
+        \node[below] at (3.2,-0.75) {$+\sigma_b$};
+    \end{tikzpicture}
+    \caption{Infinitesimal tube of polarized material aligned with $\bm{P}$. As $\bm{P}$ increases, bound charge $\sigma_b = P$ accumulates on the right face and $-\sigma_b$ on the left face, generating a polarization current density $\bm{J}_p = \pdv{\bm{P}}{t}$.}
+    \label{fig:polarization_current}
+\end{figure}
+
+Consider an infinitesimal cylinder aligned along $\bm{P}$ with cross-sectional area $\dd{a}_\perp$ (Figure~\ref{fig:polarization_current}). The end caps carry bound surface charge densities $\pm \sigma_b = \pm P$. If $\bm{P}$ increases in time, positive bound charge moves forward and negative bound charge moves backward, yielding a net current through the cross-section:
+\[
+    \dd{I} = \pdv{\sigma_b}{t} \dd{a}_\perp = \pdv{P}{t} \dd{a}_\perp \implies \bm{J}_p \equiv \pdv{\bm{P}}{t}.
+\]
+We can verify that $\bm{J}_p$ automatically satisfies charge conservation for bound charges:
+\[
+    \div{\bm{J}_p} = \div\left(\pdv{\bm{P}}{t}\right) = \pdv{}{t}(\div{\bm{P}}) = -\pdv{\rho_b}{t}.
+\]
+Note that a time-varying magnetization $\bm{M}(t)$ does \emph{not} introduce any extra current term: $\bm{J}_b = \curl{\bm{M}}$ already satisfies $\div{\bm{J}_b} = 0$ identically and involves no net accumulation of charge.
+
+Summing all microscopic sources, the total charge and current densities are
+\[
+    \rho = \rho_f + \rho_b = \rho_f - \div{\bm{P}}, \qquad \bm{J} = \bm{J}_f + \bm{J}_b + \bm{J}_p = \bm{J}_f + \curl{\bm{M}} + \pdv{\bm{P}}{t}.
+\]
+
+\subsubsection{Macroscopic Maxwell's Equations and Constitutive Relations}
+
+Substituting $\rho$ and $\bm{J}$ into Gauss's law and the Ampère--Maxwell law, and introducing the auxiliary fields
+\[
+    \bm{D} \equiv \epsilon_0 \bm{E} + \bm{P} \quad \text{(electric displacement)}, \qquad \bm{H} \equiv \frac{1}{\mu_0}\bm{B} - \bm{M} \quad \text{(auxiliary magnetic field)},
+\]
+we absorb all bound sources into $\bm{D}$ and $\bm{H}$:
+\begin{align*}
+    \div{\bm{E}} = \frac{1}{\epsilon_0}(\rho_f - \div{\bm{P}}) &\implies \div(\epsilon_0 \bm{E} + \bm{P}) = \rho_f \implies \div{\bm{D}} = \rho_f, \\
+    \curl{\bm{B}} = \mu_0\left(\bm{J}_f + \curl{\bm{M}} + \pdv{\bm{P}}{t}\right) + \mu_0 \epsilon_0 \pdv{\bm{E}}{t} &\implies \curl\left(\frac{1}{\mu_0}\bm{B} - \bm{M}\right) = \bm{J}_f + \pdv{}{t}(\epsilon_0 \bm{E} + \bm{P}).
+\end{align*}
+
+\begin{theorem}{Maxwell's Equations in Matter (Macroscopic Form)}{maxwell_matter}
+    In terms of free sources $\rho_f$ and $\bm{J}_f$, Maxwell's equations read:
+    \begin{center}
+        \renewcommand{\arraystretch}{1.9}
+        \begin{tabular}{ll}
+            \textbf{Differential Form} & \textbf{Integral Form} \\
+            \hline
+            (i) $\div{\bm{D}} = \rho_f$ & $\displaystyle\oiint_S \bm{D} \cdot \dd{\bm{a}} = Q_{f,\text{enc}}$ \\
+            (ii) $\div{\bm{B}} = 0$ & $\displaystyle\oiint_S \bm{B} \cdot \dd{\bm{a}} = 0$ \\
+            (iii) $\curl{\bm{E}} = -\pdv{\bm{B}}{t}$ & $\displaystyle\oint_C \bm{E} \cdot \dd{\bm{l}} = -\dv{}{t}\iint_S \bm{B} \cdot \dd{\bm{a}}$ \\
+            (iv) $\curl{\bm{H}} = \bm{J}_f + \pdv{\bm{D}}{t}$ & $\displaystyle\oint_C \bm{H} \cdot \dd{\bm{l}} = I_{f,\text{enc}} + \dv{}{t}\iint_S \bm{D} \cdot \dd{\bm{a}}$
+        \end{tabular}
+    \end{center}
+    In this form, the term $\pdv{\bm{D}}{t}$ explains the origin of the name ``displacement current''.
+\end{theorem}
+
+To close this system, we must supply \textbf{constitutive relations} describing the material response. For \textbf{linear, isotropic media}:
+\[
+    \bm{P} = \epsilon_0 \chi_e \bm{E}, \qquad \bm{M} = \chi_m \bm{H},
+\]
+so defining the permittivity $\epsilon \equiv \epsilon_0(1 + \chi_e)$ and permeability $\mu \equiv \mu_0(1 + \chi_m)$, we obtain:
+\begin{equation}
+    \bm{D} = \epsilon \bm{E}, \qquad \bm{H} = \frac{1}{\mu}\bm{B}.
+\end{equation}
+
+\subsubsection{Boundary Conditions at an Interface}
+
+At the boundary separating medium~2 and medium~1 (where $\epsilon$ and $\mu$ jump abruptly, or where free surface charge $\sigma_f$ and free surface current $\bm{K}_f$ reside), the electromagnetic fields exhibit well-defined discontinuities. Let $\hat{\bm{n}}$ be the unit normal vector pointing from medium~2 into medium~1.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[c]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.85, >=Stealth]
+            % Interface surface
+            \fill[RemColor!12] (-2.6,-0.7) .. controls (-1.0,-0.4) and (0.5,-1.1) .. (2.6,-0.5)
+                -- (3.2,0.8) .. controls (1.2,0.3) and (-0.3,1.0) .. (-1.9,0.7) -- cycle;
+            \draw[thick] (-2.6,-0.7) .. controls (-1.0,-0.4) and (0.5,-1.1) .. (2.6,-0.5)
+                -- (3.2,0.8) .. controls (1.2,0.3) and (-0.3,1.0) .. (-1.9,0.7) -- cycle;
+
+            % Pillbox bottom (dashed, in medium 2)
+            \draw[thick, dashed] (-0.8,-0.25) -- (0.6,-0.25) -- (1.1,0.15);
+            \draw[thick, dashed] (-0.8,-0.25) -- (-0.8,0.0);
+            \draw[thick, dashed] (0.6,-0.25) -- (0.6,0.0);
+            \draw[thick, dashed] (1.1,0.15) -- (1.1,0.4);
+
+            % Pillbox top (solid, in medium 1)
+            \fill[white, fill opacity=0.85] (-0.8,0.2) -- (0.6,0.2) -- (1.1,0.6) -- (-0.3,0.6) -- cycle;
+            \draw[thick] (-0.8,0.0) -- (0.6,0.0) -- (1.1,0.4);
+            \draw[thick] (-0.8,0.2) -- (0.6,0.2) -- (1.1,0.6) -- (-0.3,0.6) -- cycle;
+            \draw[thick] (-0.8,0.0) -- (-0.8,0.2);
+            \draw[thick] (0.6,0.0) -- (0.6,0.2);
+            \draw[thick] (1.1,0.4) -- (1.1,0.6);
+
+            % Area vector a
+            \draw[thick, ThmColor, ->] (-0.1,0.4) -- (-0.1,1.6) node[left] {$\bm{a}$};
+
+            % D1 and D2 vectors
+            \draw[very thick, DefColor, ->] (0.35,0.4) -- (0.95,1.85) node[right] {$\bm{D}_1$};
+            \draw[very thick, DefColor, ->] (1.35,-1.55) -- (0.45,-0.35);
+            \node[DefColor, right] at (1.35,-1.55) {$\bm{D}_2$};
+
+            % Region labels and sigma_f
+            \node[draw, circle, inner sep=1.2pt, font=\footnotesize] at (2.1,1.1) {$1$};
+            \node[draw, circle, dashed, inner sep=1.2pt, font=\footnotesize] at (2.1,-0.15) {$2$};
+            \node at (-0.8,-0.95) {$\sigma_f$};
+        \end{tikzpicture}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.85, >=Stealth]
+            % Interface surface
+            \fill[RemColor!12] (-2.6,-0.7) .. controls (-1.0,-0.4) and (0.5,-1.1) .. (2.6,-0.5)
+                -- (3.2,0.8) .. controls (1.2,0.3) and (-0.3,1.0) .. (-1.9,0.7) -- cycle;
+            \draw[thick] (-2.6,-0.7) .. controls (-1.0,-0.4) and (0.5,-1.1) .. (2.6,-0.5)
+                -- (3.2,0.8) .. controls (1.2,0.3) and (-0.3,1.0) .. (-1.9,0.7) -- cycle;
+
+            % Surface current K_f arrows
+            \draw[thick, ExColor, ->] (-2.0,-0.2) .. controls (-1.5,0.0) .. (-1.0,0.1);
+            \draw[thick, ExColor, ->] (-0.9,-0.45) .. controls (-0.3,-0.2) .. (0.2,-0.1);
+            \draw[thick, ExColor, ->] (0.5,-0.45) .. controls (1.0,-0.25) .. (1.5,-0.15);
+            \node[ExColor] at (-1.2,-1.1) {$\bm{K}_f$};
+
+            % Unit normal n_hat
+            \draw[thick, ThmColor, ->] (1.3,0.15) -- (1.3,1.8) node[left] {$\hat{\bm{n}}$};
+            \draw[ThmColor] (1.3,0.15) ellipse (0.12 and 0.05);
+
+            % Amperian loop straddling the interface
+            \draw[thick, PropColor] (-0.7,0.45) -- (0.5,0.15) -- (0.5,-0.05);
+            \draw[thick, PropColor] (-0.7,0.45) -- (-0.7,0.25);
+            \draw[thick, PropColor, dashed] (0.5,-0.05) -- (-0.7,0.25);
+            % Direction arrows on loop
+            \draw[thick, PropColor, ->] (-0.3,0.35) -- (0.1,0.25);
+            \draw[thick, PropColor, ->] (0.1,0.05) -- (-0.3,0.15);
+            \node[PropColor, above] at (-0.1,0.42) {$\bm{l}$};
+
+            % Region labels
+            \node[draw, circle, inner sep=1.2pt, font=\footnotesize] at (2.3,1.0) {$1$};
+            \node[draw, circle, dashed, inner sep=1.2pt, font=\footnotesize] at (2.3,0.0) {$2$};
+        \end{tikzpicture}
+    \end{minipage}
+    \caption{Geometries used to derive electromagnetic boundary conditions. \textbf{Left:} Gaussian pillbox straddling the interface with free surface charge $\sigma_f$. \textbf{Right:} Rectangular Amperian loop of length $\bm{l}$ straddling the interface carrying free surface current $\bm{K}_f$, with unit normal $\hat{\bm{n}}$ pointing from medium~2 to medium~1.}
+    \label{fig:boundary_conditions}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Normal components (Gaussian pillbox):} Applying $\oiint \bm{D} \cdot \dd{\bm{a}} = Q_{f,\text{enc}}$ to an infinitesimally thin pillbox of face area $a$ (Figure~\ref{fig:boundary_conditions}, left), the side walls contribute nothing as the thickness $\to 0$, leaving:
+    \[
+        (\bm{D}_1 - \bm{D}_2) \cdot \bm{a} = \sigma_f a \implies D_1^\perp - D_2^\perp = \sigma_f.
+    \]
+    Applying the identical pillbox to $\oiint \bm{B} \cdot \dd{\bm{a}} = 0$ immediately gives:
+    \[
+        B_1^\perp - B_2^\perp = 0.
+    \]
+    \item \textbf{Tangential components (Amperian loop):} Applying Faraday's law to a thin rectangular loop of length $\bm{l}$ parallel to the interface (Figure~\ref{fig:boundary_conditions}, right), the magnetic flux through the loop vanishes as its height $\to 0$:
+    \[
+        (\bm{E}_1 - \bm{E}_2) \cdot \bm{l} = -\dv{\Phi_B}{t} \to 0 \implies \bm{E}_1^\parallel - \bm{E}_2^\parallel = \bm{0}.
+    \]
+    Applying the Ampère--Maxwell law to the same loop, the electric flux vanishes as the height $\to 0$, leaving only the free surface current enclosed by the loop. Since $\hat{\bm{n}} \times \bm{l}$ is perpendicular to the loop plane, the enclosed free current is
+    \[
+        I_{f,\text{enc}} = \bm{K}_f \cdot (\hat{\bm{n}} \times \bm{l}) = (\bm{K}_f \times \hat{\bm{n}}) \cdot \bm{l}.
+    \]
+    Because this holds for any vector $\bm{l}$ tangent to the interface, we conclude:
+    \[
+        \bm{H}_1^\parallel - \bm{H}_2^\parallel = \bm{K}_f \times \hat{\bm{n}}.
+    \]
+\end{enumerate}
+
+\begin{proposition}{Electromagnetic Boundary Conditions}{boundary_cond}
+    At any interface with normal $\hat{\bm{n}}$ pointing from medium~2 into medium~1:
+    \begin{center}
+        \renewcommand{\arraystretch}{1.6}
+        \begin{tabular}{lll}
+            \textbf{General Media} & \textbf{Linear Media} & \textbf{Source-Free Linear Media ($\sigma_f = 0, \bm{K}_f = \bm{0}$)} \\
+            \hline
+            $D_1^\perp - D_2^\perp = \sigma_f$ & $\epsilon_1 E_1^\perp - \epsilon_2 E_2^\perp = \sigma_f$ & $\epsilon_1 E_1^\perp = \epsilon_2 E_2^\perp$ \\
+            $B_1^\perp - B_2^\perp = 0$ & $B_1^\perp - B_2^\perp = 0$ & $B_1^\perp = B_2^\perp$ \\
+            $\bm{E}_1^\parallel - \bm{E}_2^\parallel = \bm{0}$ & $\bm{E}_1^\parallel - \bm{E}_2^\parallel = \bm{0}$ & $\bm{E}_1^\parallel = \bm{E}_2^\parallel$ \\
+            $\bm{H}_1^\parallel - \bm{H}_2^\parallel = \bm{K}_f \times \hat{\bm{n}}$ & $\dfrac{1}{\mu_1}\bm{B}_1^\parallel - \dfrac{1}{\mu_2}\bm{B}_2^\parallel = \bm{K}_f \times \hat{\bm{n}}$ & $\dfrac{1}{\mu_1}\bm{B}_1^\parallel = \dfrac{1}{\mu_2}\bm{B}_2^\parallel$
+        \end{tabular}
+    \end{center}
+    In words: $B^\perp$ and $\bm{E}^\parallel$ are always continuous across an interface, whereas $D^\perp$ jumps by $\sigma_f$ and $\bm{H}^\parallel$ jumps by $\bm{K}_f \times \hat{\bm{n}}$. The source-free linear conditions form the foundation for the theory of optical reflection and refraction.
+\end{proposition}
+
+% =========================================================================
+% PART II: ELECTROMAGNETIC WAVES (LECTURE 22)
+% =========================================================================
+\subsection{Properties of One-Dimensional Waves}
+
+\subsubsection{General Solution of the 1D Wave Equation}
+
+The one-dimensional wave equation for a scalar function $\Psi(x,t)$ propagating at speed $v$ is
+\begin{equation}
+    \pdv[2]{\Psi}{x} = \frac{1}{v^2} \pdv[2]{\Psi}{t}.
+    \label{eq:1d_wave}
+\end{equation}
+Any twice-differentiable function of the form $f(x \pm vt)$ is a solution to \eqref{eq:1d_wave}. To verify this, let $u = x \pm vt$, so that $\pdv{u}{x} = 1$ and $\pdv{u}{t} = \pm v$. Applying the chain rule twice:
+\begin{align*}
+    \pdv{f}{x} &= \dv{f}{u}\pdv{u}{x} = \dv{f}{u} &&\implies \pdv[2]{f}{x} = \dv[2]{f}{u}, \\
+    \pdv{f}{t} &= \dv{f}{u}\pdv{u}{t} = \pm v \dv{f}{u} &&\implies \pdv[2]{f}{t} = (\pm v)^2 \dv[2]{f}{u} = v^2 \dv[2]{f}{u}.
+\end{align*}
+Comparing both expressions confirms $\pdv[2]{f}{x} = \frac{1}{v^2}\pdv[2]{f}{t}$.
+
+Because \eqref{eq:1d_wave} is a \textbf{linear} partial differential equation, it obeys the \textbf{superposition principle}: if $f_1$ and $f_2$ are solutions, then any linear combination $a f_1 + b f_2$ is also a solution. The most general solution (d'Alembert's solution) is therefore:
+\begin{equation}
+    \Psi(x,t) = f(x - vt) + g(x + vt),
+\end{equation}
+where:
+\begin{itemize}
+    \item $f(x - vt)$ describes an arbitrary wave profile traveling rigidly in the $+x$ direction at speed $v$: a feature located at $x_0$ at $t=0$ satisfies $x - vt = x_0$, so at time $t$ it is located at $x = x_0 + vt$.
+    \item $g(x + vt)$ describes an arbitrary wave profile traveling rigidly in the $-x$ direction at speed $v$: a feature at $x_0$ moves to $x = x_0 - vt$.
+\end{itemize}
+Note that $f$ and $g$ need not be periodic, nor do they need to bear any relation to one another.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[c]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.82, >=Stealth]
+            % Top plot: t=0
+            \draw[thick, ->] (0,2.6) -- (5.2,2.6) node[right] {$x$};
+            \draw[thick, ->] (0,2.6) -- (0,4.8) node[above] {$f(x-vt)$};
+            \draw[very thick, ThmColor]
+                plot[smooth] coordinates {(0.4,2.6) (1.2,3.4) (1.8,4.1) (2.5,3.4) (3.2,3.2) (4.0,2.6)};
+            \draw[dashed, gray] (1.8,2.6) -- (1.8,4.1);
+            \draw[thick] (1.8,2.52) -- (1.8,2.68);
+            \node[below] at (1.8,2.52) {$x_0$};
+            \node at (3.9,4.3) {$t = 0$};
+
+            % Bottom plot: t=1
+            \draw[thick, ->] (0,0) -- (5.2,0) node[right] {$x$};
+            \draw[thick, ->] (0,0) -- (0,2.2) node[above] {$f(x-vt)$};
+            \draw[very thick, ThmColor]
+                plot[smooth] coordinates {(1.4,0) (2.2,0.8) (2.8,1.5) (3.5,0.8) (4.2,0.6) (5.0,0)};
+            \draw[dashed, gray] (2.8,0) -- (2.8,1.5);
+            \draw[thick] (2.8,-0.08) -- (2.8,0.08);
+            \node[below] at (2.8,-0.08) {$x_1 = x_0 + v$};
+            \node at (3.9,1.7) {$t = 1$};
+        \end{tikzpicture}
+        \par\smallskip\footnotesize (a) Forward-traveling wave $f(x-vt)$ along $+x$.
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.82, >=Stealth]
+            % Top plot: t=0
+            \draw[thick, ->] (0,2.6) -- (5.2,2.6) node[right] {$x$};
+            \draw[thick, ->] (0,2.6) -- (0,4.8) node[above] {$g(x+vt)$};
+            \draw[very thick, ProofColor]
+                plot[smooth] coordinates {(1.0,2.6) (1.8,3.4) (2.4,4.1) (3.1,3.4) (3.8,3.2) (4.6,2.6)};
+            \draw[dashed, gray] (2.4,2.6) -- (2.4,4.1);
+            \draw[thick] (2.4,2.52) -- (2.4,2.68);
+            \node[below] at (2.4,2.52) {$x_0$};
+            \node at (4.1,4.3) {$t = 0$};
+
+            % Bottom plot: t=1
+            \draw[thick, ->] (0,0) -- (5.2,0) node[right] {$x$};
+            \draw[thick, ->] (0,0) -- (0,2.2) node[above] {$g(x+vt)$};
+            \draw[very thick, ProofColor]
+                plot[smooth] coordinates {(0.0,0) (0.8,0.8) (1.4,1.5) (2.1,0.8) (2.8,0.6) (3.6,0)};
+            \draw[dashed, gray] (1.4,0) -- (1.4,1.5);
+            \draw[thick] (1.4,-0.08) -- (1.4,0.08);
+            \node[below] at (1.4,-0.08) {$x_1 = x_0 - v$};
+            \node at (4.1,1.7) {$t = 1$};
+        \end{tikzpicture}
+        \par\smallskip\footnotesize (b) Backward-traveling wave $g(x+vt)$ along $-x$.
+    \end{minipage}
+    \caption{Propagation of arbitrary wave pulses in 1D from $t=0$ to $t=1$.}
+    \label{fig:traveling_pulses}
+\end{figure}
+
+\begin{example}[Standing Waves -- \href{https://auditoires-physique.epfl.ch/experiment/210}{EPFL Demo 210}]
+    Consider the superposition of two sinusoidal waves of equal amplitude ($A_1 = A_2 = 1$), equal wavenumber $k = \frac{2\pi}{\lambda}$, and equal angular frequency $\omega = vk$, traveling in opposite directions:
+    \[
+        \Psi(x,t) = \sin(kx - \omega t) + \sin(kx + \omega t).
+    \]
+    Using the trigonometric identity $\sin(\alpha \pm \beta) = \sin\alpha \cos\beta \pm \cos\alpha \sin\beta$, the cross terms cancel and we obtain:
+    \[
+        \Psi(x,t) = 2 \sin(kx) \cos(\omega t).
+    \]
+    This is a \textbf{standing wave}: the spatial profile $\sin(kx)$ does not translate in either direction; instead, its amplitude oscillates uniformly in time as $2\cos(\omega t)$. The \textbf{nodes} (points where $\Psi = 0$ for all $t$) remain permanently fixed at $kx = n\pi$ ($x = n\lambda/2$, $n \in \Z$), whereas in a traveling wave the zeros move at speed $v = \omega/k$.
+
+    \begin{center}
+        \begin{tikzpicture}[scale=0.9, >=Stealth]
+            \draw[thick, ->] (-0.4,0) -- (9.8,0) node[right] {$x$};
+            \draw[thick, ->] (0,-2.0) -- (0,2.2) node[right] {\footnotesize at $t = 0$};
+
+            % Ticks at +2 and -2
+            \draw[thick] (-0.1,1.5) -- (0.1,1.5) node[left=3pt] {$2$};
+            \draw[thick] (-0.1,-1.5) -- (0.1,-1.5) node[left=3pt] {$-2$};
+
+            % Standing wave at t=0 (solid) and intermediate time (dashed)
+            \draw[very thick, red!70!black, domain=0:9.42, samples=120]
+                plot (\x, {1.5*sin(\x*1.5 r)});
+            \draw[thick, red!40!black, dashed, domain=0:9.42, samples=120]
+                plot (\x, {0.75*sin(\x*1.5 r)});
+            \draw[thick, red!40!black, dotted, domain=0:9.42, samples=120]
+                plot (\x, {-1.5*sin(\x*1.5 r)});
+
+            % Wavelength indicator
+            \draw[ThmColor, thick, <->] (1.047,1.5) -- (5.236,1.5) node[midway, above] {$\lambda$};
+
+            % Amplitude oscillation indicator
+            \draw[ProofColor, thick, <->] (-0.35,0.05) -- (-0.35,1.45)
+                node[midway, left, rotate=90, anchor=south] {\footnotesize $\cos\omega t$};
+        \end{tikzpicture}
+        \captionof{figure}{Standing wave $\Psi(x,t) = 2\sin(kx)\cos(\omega t)$ shown at $t=0$ (solid) and later times (dashed/dotted), illustrating fixed nodes and oscillating amplitude.}
+        \label{fig:standing_wave}
+    \end{center}
+\end{example}
+
+% =========================================================================
+% PLANE WAVES
+% =========================================================================
+\subsection{Electromagnetic Plane Waves in Three Dimensions}
+
+\subsubsection{Wavevector, Frequency, and Sinusoidal Plane Waves}
+
+In three dimensions, the Cartesian Laplacian $\nabla^2 = \pdv[2]{}{x} + \pdv[2]{}{y} + \pdv[2]{}{z}$ acts component-wise on $\bm{E}$ and $\bm{B}$. The 1D traveling wave $f(x \mp vt)$ generalizes directly to
+\[
+    f(\gr \cdot \hat{\bm{k}} \mp vt),
+\]
+where $\hat{\bm{k}}$ is a unit vector pointing in the direction of propagation. At any fixed time $t$, the argument $\gr \cdot \hat{\bm{k}}$ is constant on all planes perpendicular to $\hat{\bm{k}}$; hence, this solution is called a \textbf{plane wave}.
+
+Defining the \textbf{wavevector} $\bm{k} \equiv k \hat{\bm{k}}$ with magnitude (wavenumber) $k = \frac{2\pi}{\lambda}$ and angular frequency $\omega = v k = \frac{2\pi v}{\lambda}$, the argument becomes $\bm{k} \cdot \gr \mp \omega t$. By Fourier's theorem, any physically reasonable wave can be decomposed into a superposition of sinusoidal (monochromatic) waves, so it suffices to analyze monochromatic plane waves of the form:
+\begin{align}
+    \bm{E}(\gr, t) &= \bm{E}_0 \sin(\bm{k} \cdot \gr - \omega t) = \bm{E}_0 \sin(k_x x + k_y y + k_z z - \omega t), \label{eq:plane_E} \\
+    \bm{B}(\gr, t) &= \bm{B}_0 \sin(\bm{k} \cdot \gr - \omega t) = \bm{B}_0 \sin(k_x x + k_y y + k_z z - \omega t), \label{eq:plane_B}
+\end{align}
+where $\bm{E}_0$ and $\bm{B}_0$ are constant amplitude vectors.
+
+Aligning the $x$-axis along $\bm{k}$ gives $\bm{E}(x,t) = \bm{E}_0 \sin(k x - \omega t)$. Freezing time at $t = 0$ reveals the spatial periodicity $\lambda = 2\pi/k$, whereas fixing position at $x = 0$ gives $\bm{E}(0,t) = -\bm{E}_0 \sin(\omega t)$, revealing the temporal period $T = 2\pi/\omega$ (Figure~\ref{fig:space_time_wave}). In vacuum ($v = c$), the dispersion and frequency relations are:
+\[
+    \omega = \frac{2\pi}{T} = 2\pi \nu, \qquad \omega = c k, \qquad \lambda \nu = c,
+\]
+where $\nu = 1/T$ is the linear frequency.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[c]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.82, >=Stealth]
+            \draw[thick, ->] (0,0) -- (6.2,0) node[right] {$x$};
+            \draw[thick, ->] (0,-1.8) -- (0,2.0) node[above] {$E(x)$};
+            \draw[very thick, red!70!black, domain=0:5.9, samples=100]
+                plot (\x, {1.4*sin(\x*1.4 r)});
+            \draw[ThmColor, thick, <->] (1.122,1.4) -- (5.61,1.4) node[midway, above] {$\lambda$};
+        \end{tikzpicture}
+        \par\smallskip\footnotesize (a) Spatial snapshot at $t = 0$: $E(x) = E_0 \sin(kx)$.
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.82, >=Stealth]
+            \draw[thick, ->] (0,0) -- (6.2,0) node[right] {$t$};
+            \draw[thick, ->] (0,-1.8) -- (0,2.0) node[above] {$E(t)$};
+            \draw[very thick, red!70!black, domain=0:5.9, samples=100]
+                plot (\x, {-1.4*sin(\x*1.4 r)});
+            \draw[ThmColor, thick, <->] (1.122,-1.4) -- (5.61,-1.4) node[midway, below] {$T$};
+        \end{tikzpicture}
+        \par\smallskip\footnotesize (b) Temporal evolution at $x = 0$: $E(t) = -E_0 \sin(\omega t)$.
+    \end{minipage}
+    \caption{Spatial and temporal variation of a sinusoidal plane wave propagating along $+x$.}
+    \label{fig:space_time_wave}
+\end{figure}
+
+\subsubsection{Transversality and Field Relations from Maxwell's Equations}
+
+Although any plane wave of the form \eqref{eq:plane_E}--\eqref{eq:plane_B} satisfies the wave equation, it is a valid \emph{electromagnetic} wave only if it satisfies all four of Maxwell's equations in vacuum.
+
+\begin{theorem}{Structure of Vacuum Electromagnetic Plane Waves}{em_plane_wave}
+    For a monochromatic plane wave $\bm{E}(\gr,t) = \bm{E}_0 \sin(\bm{k}\cdot\gr - \omega t)$ and $\bm{B}(\gr,t) = \bm{B}_0 \sin(\bm{k}\cdot\gr - \omega t)$ in vacuum:
+    \begin{enumerate}
+        \item \textbf{Transversality:} Both fields are perpendicular to the propagation direction:
+        \[
+            \bm{k} \cdot \bm{E}_0 = 0 \quad (\bm{E} \perp \bm{k}), \qquad \bm{k} \cdot \bm{B}_0 = 0 \quad (\bm{B} \perp \bm{k}).
+        \]
+        \item \textbf{Mutual orthogonality and right-handed triad:} The vectors $(\bm{E}, \bm{B}, \bm{k})$ form a mutually orthogonal, right-handed set:
+        \[
+            \bm{B}_0 = \frac{1}{c}(\hat{\bm{k}} \times \bm{E}_0), \qquad \bm{E}_0 = -c(\hat{\bm{k}} \times \bm{B}_0), \qquad \bm{E} \times \bm{B} \parallel \hat{\bm{k}}.
+        \]
+        \item \textbf{Amplitude ratio and phase:} $\bm{E}$ and $\bm{B}$ oscillate in phase, and their amplitudes are locked by
+        \[
+            E_0 = c B_0.
+        \]
+    \end{enumerate}
+\end{theorem}
+
+\begin{proofbox}[Imposing Maxwell's Equations on Plane Waves]
+    \begin{itemize}
+        \item \textbf{Divergence equations:} Computing $\div{\bm{E}}$ directly from \eqref{eq:plane_E} gives
+        \[
+            \div{\bm{E}} = (E_{0x} k_x + E_{0y} k_y + E_{0z} k_z)\cos(\bm{k}\cdot\gr - \omega t) = (\bm{k} \cdot \bm{E}_0)\cos(\bm{k}\cdot\gr - \omega t) = 0,
+        \]
+        which holds everywhere and at all times if and only if $\bm{k} \cdot \bm{E}_0 = 0$. Similarly, $\div{\bm{B}} = 0$ requires $\bm{k} \cdot \bm{B}_0 = 0$.
+
+        \item \textbf{Ampère--Maxwell law:} Using the identity $\curl(f\bm{A}) = f(\curl{\bm{A}}) + (\grad{f}) \times \bm{A}$ with constant $\bm{B}_0$, the left-hand side of $\curl{\bm{B}} = \mu_0 \epsilon_0 \pdv{\bm{E}}{t}$ is
+        \[
+            \curl{\bm{B}} = \grad\big[\sin(\bm{k}\cdot\gr - \omega t)\big] \times \bm{B}_0 = (\bm{k} \times \bm{B}_0)\cos(\bm{k}\cdot\gr - \omega t).
+        \]
+        The right-hand side is
+        \[
+            \mu_0 \epsilon_0 \pdv{\bm{E}}{t} = -\mu_0 \epsilon_0 \omega \bm{E}_0 \cos(\bm{k}\cdot\gr - \omega t).
+        \]
+        Equating both sides and dividing by $k\cos(\bm{k}\cdot\gr - \omega t)$ (with $\omega/k = v$):
+        \[
+            \hat{\bm{k}} \times \bm{B}_0 = -\mu_0 \epsilon_0 v \bm{E}_0.
+        \]
+        Applying the same calculation to Faraday's law $\curl{\bm{E}} = -\pdv{\bm{B}}{t}$ yields
+        \[
+            \hat{\bm{k}} \times \bm{E}_0 = v \bm{B}_0.
+        \]
+        Since $\hat{\bm{k}} \perp \bm{E}_0$ and $\hat{\bm{k}} \perp \bm{B}_0$, taking magnitudes gives $E_0 = v B_0$ and $B_0 = \mu_0 \epsilon_0 v E_0$. Consistency requires $v = (\mu_0 \epsilon_0)^{-1/2} = c$, which gives $E_0 = c B_0$ and confirms that $(\bm{E}, \bm{B}, \bm{k})$ is a right-handed orthogonal triad.
+    \end{itemize}
+\end{proofbox}
+
+\subsubsection{The Electromagnetic Spectrum}
+
+Monochromatic plane waves of different frequencies $\nu$ (or wavelengths $\lambda = c/\nu$) span the entire \textbf{electromagnetic spectrum} (Figure~\ref{fig:em_spectrum}). All share the same vacuum propagation speed $c$ (\href{https://auditoires-physique.epfl.ch/experiment/248}{EPFL Demo 248}, \href{https://auditoires-physique.epfl.ch/experiment/577}{EPFL Demo 577}), differing only in frequency and wavelength.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=0.92, >=Stealth]
+        % Frequency axis (left)
+        \draw[thick, <->] (0,0) -- (0,9.6);
+        \node[below, font=\bfseries\sffamily\small, fill=ThmColor, text=white, rounded corners=2pt, inner sep=4pt] at (0,-0.3) {Frequency (Hz)};
+
+        % Wavelength axis (right)
+        \draw[thick, <->] (8.6,0) -- (8.6,9.6);
+        \node[below, font=\bfseries\sffamily\small, fill=ThmColor, text=white, rounded corners=2pt, inner sep=4pt] at (8.6,-0.3) {Wavelength};
+
+        % Frequency ticks (10^4 to 10^22, every 2 decades = 1 unit from y=0.6 to y=9.6)
+        \foreach \exp/\y in {4/0.6, 6/1.6, 8/2.6, 10/3.6, 12/4.6, 14/5.6, 16/6.6, 18/7.6, 20/8.6, 22/9.6} {
+            \draw[thick] (-0.12,\y) -- (0.12,\y);
+            \node[left=4pt, font=\small] at (0,\y) {$10^{\exp}$};
+        }
+
+        % Wavelength ticks (c = 3e8 => log10(lambda) = 8.48 - log10(nu))
+        \foreach \lbl/\y in {$1\text{ km}$/1.34, $1\text{ m}$/2.84, $1\text{ cm}$/3.84, $1\text{ }\mu\text{m}$/5.84, $1\text{ nm}$/7.34} {
+            \draw[thick] (8.48,\y) -- (8.72,\y);
+            \node[right=4pt, font=\small] at (8.6,\y) {\lbl};
+        }
+
+        % Spectral bands
+        \fill[DefColor!80!black] (0.5,1.2) rectangle (8.1,1.8);
+        \node[white, font=\small\bfseries] at (4.3,1.5) {AM Radio};
+
+        \fill[DefColor!40] (0.5,2.3) rectangle (8.1,2.8);
+        \node[black, font=\small\bfseries] at (4.3,2.55) {TV / FM Radio};
+
+        \fill[DefColor!20] (0.5,4.1) rectangle (8.1,5.75);
+        \node[black, font=\small\bfseries] at (5.6,5.15) {Infrared};
+
+        % Visible light narrow band
+        \fill[ExColor!35, pattern=north east lines, pattern color=ExColor] (0.5,5.75) rectangle (8.1,6.05);
+        \draw[thick, ExColor] (0.5,5.75) -- (8.1,5.75) (0.5,6.05) -- (8.1,6.05);
+        \node[ExColor!80!black, font=\small\bfseries] (vis) at (2.4,5.3) {Visible light};
+        \draw[thick, ExColor!80!black, ->] (vis.east) -- (3.9,5.88);
+
+        \fill[DefColor!55] (0.5,6.05) rectangle (8.1,7.3);
+        \node[white, font=\small\bfseries] at (4.3,6.7) {Ultraviolet};
+
+        % Range arrows for broader overlapping categories
+        \draw[thick, <->] (1.6,0.4) -- (1.6,1.2);
+        \node[right, font=\small] at (1.7,0.8) {Long wave};
+
+        \draw[thick, <->] (3.0,0.6) -- (3.0,3.6);
+        \node[right, font=\small] at (3.1,2.05) {Radio waves};
+
+        \draw[thick, <->] (2.2,2.8) -- (2.2,4.7);
+        \node[right, font=\small] at (2.3,3.55) {Microwaves};
+
+        \draw[thick, <->] (2.0,6.6) -- (2.0,8.7);
+        \node[right, font=\small] at (2.1,7.85) {X-rays};
+
+        \draw[thick, <->] (6.8,7.6) -- (6.8,9.5);
+        \node[left, font=\small] at (6.7,8.85) {Gamma rays};
+
+        % Reference horizontal separators
+        \draw[thin, gray] (0.5,4.1) -- (8.1,4.1);
+        \draw[thin, gray] (0.5,7.3) -- (8.1,7.3);
+        \draw[thin, gray] (0.5,7.6) -- (8.1,7.6);
+        \draw[thin, gray] (0.5,8.7) -- (8.1,8.7);
+    \end{tikzpicture}
+    \caption{The electromagnetic spectrum relating frequency $\nu$ and vacuum wavelength $\lambda = c/\nu$.}
+    \label{fig:em_spectrum}
+\end{figure}
+
+% =========================================================================
+% POLARIZATION OF ELECTROMAGNETIC WAVES
+% =========================================================================
+\subsection{Polarization of Electromagnetic Waves}
+
+\subsubsection{Linear and Circular Polarization}
+
+Because electromagnetic plane waves are transverse ($\bm{E} \perp \bm{k}$ and $\bm{B} \perp \bm{k}$), the electric field oscillates within the two-dimensional plane orthogonal to $\bm{k}$.
+
+\begin{definition}{Polarization of an Electromagnetic Wave}{polarization}
+    \textbf{Polarization} is the property of a transverse wave specifying the orientation (and time evolution of the orientation) of its electric field vector $\bm{E}$. By convention, the \textbf{polarization vector} $\hat{\bm{n}}$ (satisfying $\hat{\bm{n}} \cdot \hat{\bm{k}} = 0$) is defined by $\bm{E}$ rather than $\bm{B}$, since $\bm{B}$ is uniquely determined once $\bm{E}$ and $\hat{\bm{k}}$ are known.
+\end{definition}
+
+For a wave propagating along $+\hat{\bm{z}}$, the polarization vector lies in the $xy$-plane (Figure~\ref{fig:pol_directions}).
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[c]{0.32\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.68, >=Stealth]
+            % Axes
+            \draw[thick, ->] (0,0) -- (5.0,0) node[right] {$z$};
+            \draw[thick, ->] (0,0) -- (0,1.8) node[above] {$x$};
+            \draw[thick, ->] (0,0) -- (-1.1,-1.1) node[below left] {$y$};
+            % Wave envelope in xz plane
+            \draw[very thick, ThmColor, domain=0:4.4, samples=80] plot (\x, {1.1*sin(\x*2.85 r)});
+            \foreach \x in {0.35, 0.7, 1.05, 1.4, 1.75, 2.55, 2.9, 3.25, 3.6, 3.95} {
+                \draw[ThmColor, ->] (\x,0) -- (\x,{1.1*sin(\x*2.85 r)});
+            }
+            \draw[thick, ->] (3.4,1.35) -- (4.5,1.35) node[midway, above] {$\bm{v}$};
+        \end{tikzpicture}
+        \par\smallskip\footnotesize (a) Vertical polarization ($\hat{\bm{x}}$)
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.32\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.68, >=Stealth]
+            % Axes
+            \draw[thick, ->] (0,0) -- (5.0,0) node[right] {$z$};
+            \draw[thick, ->] (0,0) -- (0,1.8) node[above] {$x$};
+            \draw[thick, ->] (0,0) -- (-1.1,-1.1) node[below left] {$y$};
+            % Wave envelope in yz plane (projected along (-0.6,-0.6))
+            \draw[very thick, PropColor, domain=0:4.4, samples=80]
+                plot ({\x - 0.65*sin(\x*2.85 r)}, {-0.65*sin(\x*2.85 r)});
+            \foreach \x in {0.35, 0.7, 1.05, 1.4, 1.75, 2.55, 2.9, 3.25, 3.6, 3.95} {
+                \draw[PropColor, ->] (\x,0) -- ({\x - 0.65*sin(\x*2.85 r)}, {-0.65*sin(\x*2.85 r)});
+            }
+            \draw[thick, ->] (3.4,1.35) -- (4.5,1.35) node[midway, above] {$\bm{v}$};
+        \end{tikzpicture}
+        \par\smallskip\footnotesize (b) Horizontal polarization ($\hat{\bm{y}}$)
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.32\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.68, >=Stealth]
+            % Axes
+            \draw[thick, ->] (0,0) -- (5.0,0) node[right] {$z$};
+            \draw[thick, ->] (0,0) -- (0,1.8) node[above] {$x$};
+            \draw[thick, ->] (0,0) -- (-1.1,-1.1) node[below left] {$y$};
+            % Tilted polarization vector n_hat at angle theta
+            \draw[very thick, DefColor, ->] (0,0) -- (-0.85,1.0) node[above left] {$\hat{\bm{n}}$};
+            \draw[thick] (0,0.65) arc (90:130:0.65);
+            \node[above left] at (-0.05,0.6) {\footnotesize $\theta$};
+            % Wave oscillating along n_hat
+            \draw[very thick, DefColor, domain=0:4.4, samples=80]
+                plot ({\x - 0.55*sin(\x*2.85 r)}, {0.65*sin(\x*2.85 r)});
+            \foreach \x in {0.35, 0.7, 1.05, 1.4, 1.75, 2.55, 2.9, 3.25, 3.6, 3.95} {
+                \draw[DefColor, ->] (\x,0) -- ({\x - 0.55*sin(\x*2.85 r)}, {0.65*sin(\x*2.85 r)});
+            }
+            \draw[thick, ->] (3.4,1.35) -- (4.5,1.35) node[midway, above] {$\bm{v}$};
+        \end{tikzpicture}
+        \par\smallskip\footnotesize (c) General linear polarization $\hat{\bm{n}}$
+    \end{minipage}
+    \caption{Transverse polarization states for a wave propagating along $+\hat{\bm{z}}$.}
+    \label{fig:pol_directions}
+\end{figure}
+
+The two most important pure polarization states are:
+\begin{enumerate}
+    \item \textbf{Linear polarization:} The direction of $\bm{E}$ remains fixed in time along a single axis. For example, a wave propagating along $+\hat{\bm{x}}$ polarized along $\hat{\bm{y}}$ has fields:
+    \[
+        \bm{E} = E_0 \cos(kx - \omega t)\hat{\bm{y}}, \qquad \bm{B} = B_0 \cos(kx - \omega t)\hat{\bm{z}}.
+    \]
+    \item \textbf{Circular polarization:} Two orthogonal linearly polarized waves of equal amplitude $E_0$ and a $\pi/2$ phase shift superpose so that the tip of $\bm{E}$ (and $\bm{B}$) traces out a circle at angular frequency $\omega$ with constant magnitude $|\bm{E}| = E_0$:
+    \begin{align*}
+        \bm{E} &= E_0 \hat{\bm{x}} \sin(kz - \omega t) + E_0 \hat{\bm{y}} \cos(kz - \omega t), \\
+        \bm{B} &= B_0 \hat{\bm{y}} \sin(kz - \omega t) - B_0 \hat{\bm{x}} \cos(kz - \omega t).
+    \end{align*}
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[c]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.78, >=Stealth]
+            % Axes (propagation along z)
+            \draw[thick, ->] (0,0) -- (6.2,0) node[right] {$z$};
+            \draw[thick, ->] (0,-1.8) -- (0,2.0) node[above] {$y$};
+            \draw[thick, ->] (0,0) -- (-1.3,-1.3) node[below left] {$x$};
+
+            % E field (red, in yz plane)
+            \draw[very thick, red!75!black, domain=0:5.65, samples=100]
+                plot (\x, {1.4*sin(\x*2.22 r)});
+            \foreach \x in {0.25, 0.5, 0.75, 1.0, 1.25, 1.65, 1.9, 2.15, 2.4, 2.65, 3.05, 3.3, 3.55, 3.8, 4.05, 4.45, 4.7, 4.95, 5.2, 5.45} {
+                \draw[red!75!black, ->] (\x,0) -- (\x,{1.4*sin(\x*2.22 r)});
+            }
+
+            % B field (blue, in xz plane, projected along (-0.55,-0.55))
+            \draw[very thick, ThmColor, domain=0:5.65, samples=100]
+                plot ({\x - 0.75*sin(\x*2.22 r)}, {-0.75*sin(\x*2.22 r)});
+            \foreach \x in {0.25, 0.5, 0.75, 1.0, 1.25, 1.65, 1.9, 2.15, 2.4, 2.65, 3.05, 3.3, 3.55, 3.8, 4.05, 4.45, 4.7, 4.95, 5.2, 5.45} {
+                \draw[ThmColor, ->] (\x,0) -- ({\x - 0.75*sin(\x*2.22 r)}, {-0.75*sin(\x*2.22 r)});
+            }
+            \node[red!75!black] at (0.8,1.75) {$\bm{E}$};
+            \node[ThmColor] at (0.1,-1.15) {$\bm{B}$};
+        \end{tikzpicture}
+        \par\smallskip\footnotesize (a) Linearly polarized EM wave ($\bm{E} \parallel \hat{\bm{y}}$, $\bm{B} \parallel \hat{\bm{x}}$).
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.78, >=Stealth]
+            % Axes (propagation along z)
+            \draw[thick, ->] (0,0) -- (6.2,0) node[right] {$z$};
+            \draw[thick, ->] (0,-1.8) -- (0,2.0) node[above] {$y$};
+            \draw[thick, ->] (0,0) -- (-1.3,-1.3) node[below left] {$x$};
+
+            % Circularly polarized E field (red helix)
+            \draw[very thick, red!75!black, domain=0:5.65, samples=120]
+                plot ({\x - 0.65*sin(\x*2.22 r)}, {1.25*cos(\x*2.22 r) - 0.45*sin(\x*2.22 r)});
+            \foreach \x in {0, 0.35, 0.7, 1.05, 1.4, 1.75, 2.1, 2.45, 2.8, 3.15, 3.5, 3.85, 4.2, 4.55, 4.9, 5.25, 5.6} {
+                \draw[red!75!black, ->] (\x,0) -- ({\x - 0.65*sin(\x*2.22 r)}, {1.25*cos(\x*2.22 r) - 0.45*sin(\x*2.22 r)});
+            }
+
+            % Circularly polarized B field (blue helix, rotated 90 deg)
+            \draw[thick, ThmColor, domain=0:5.65, samples=120]
+                plot ({\x + 0.65*cos(\x*2.22 r)}, {1.25*sin(\x*2.22 r) + 0.45*cos(\x*2.22 r)});
+            \foreach \x in {0, 0.35, 0.7, 1.05, 1.4, 1.75, 2.1, 2.45, 2.8, 3.15, 3.5, 3.85, 4.2, 4.55, 4.9, 5.25, 5.6} {
+                \draw[ThmColor, ->] (\x,0) -- ({\x + 0.65*cos(\x*2.22 r)}, {1.25*sin(\x*2.22 r) + 0.45*cos(\x*2.22 r)});
+            }
+            \node[red!75!black] at (0.3,1.75) {$\bm{E}$};
+            \node[ThmColor] at (1.1,-1.45) {$\bm{B}$};
+        \end{tikzpicture}
+        \par\smallskip\footnotesize (b) Circularly polarized EM wave (rotating $\bm{E}$ and $\bm{B}$).
+    \end{minipage}
+    \caption{Comparison of linearly polarized and circularly polarized electromagnetic waves propagating along $+\hat{\bm{z}}$.}
+    \label{fig:linear_vs_circular}
+\end{figure}
+
+\subsubsection{Unpolarized Light, Polaroids, and Malus's Law}
+
+Thermal light sources (such as the Sun or an incandescent bulb) emit \textbf{unpolarized (random) light}, which consists of a superposition of many independent wave trains with randomly distributed polarization angles $\theta_i$ and uncorrelated phases:
+\[
+    \bm{E}_{\text{random}} = \sum_i E_0 (\hat{\bm{x}}\cos\theta_i + \hat{\bm{y}}\sin\theta_i)\cos(kz - \omega t + \phi_i).
+\]
+
+A \textbf{Polaroid} is a sheet of plastic embedded with long, aligned conducting organic molecules that allow electrons to move freely along the molecular axis:
+\begin{itemize}
+    \item If $\bm{E}$ is \emph{parallel} to the aligned molecules, it drives oscillatory currents along them; the electrons dissipate energy through collisions, absorbing the light.
+    \item If $\bm{E}$ is \emph{perpendicular} to the molecules, charges cannot move freely and the wave passes through unattenuated. This direction perpendicular to the molecular chains defines the \textbf{transmission axis} (or preferred direction) $\hat{\bm{p}}$ of the polarizer.
+\end{itemize}
+
+\begin{proposition}{Transmission Through a Polarizer and Malus's Law}{malus_law}
+    Let a linearly polarized wave $\bm{E} = E_0 \cos(kz - \omega t)\hat{\bm{x}}$ be incident on an ideal polarizer whose transmission axis $\hat{\bm{p}} = \hat{\bm{x}}\cos\theta + \hat{\bm{y}}\sin\theta$ makes an angle $\theta$ with $\bm{E}$.
+    \begin{enumerate}
+        \item The transmitted electric field is the orthogonal projection of $\bm{E}$ onto $\hat{\bm{p}}$:
+        \[
+            \bm{E}_{\text{out}} = (\bm{E} \cdot \hat{\bm{p}})\hat{\bm{p}} = \big(E_0 \cos\theta \cos(kz - \omega t)\big)\hat{\bm{p}}.
+        \]
+        Thus, the polarizer reduces the field amplitude by $\cos\theta$ and aligns the polarization along $\hat{\bm{p}}$.
+        \item \textbf{Malus's Law:} Since electromagnetic wave intensity $I$ is proportional to the square of the electric field amplitude ($I \propto E_0^2$), the transmitted intensity is
+        \[
+            I = I_0 \cos^2\theta.
+        \]
+        \item \textbf{Unpolarized incident light:} Because the constituent waves of unpolarized light have random, independent phases, their intensities add incoherently. Averaging over all polarization angles $\theta \in [0, 2\pi)$ gives $\langle \cos^2\theta \rangle = \frac{1}{2}$, so the emerging light is linearly polarized along $\hat{\bm{p}}$ with exactly half the incident intensity:
+        \[
+            I_{\text{out}} = \frac{1}{2} I_0.
+        \]
+    \end{enumerate}
+\end{proposition}
+
+\begin{remark}[Applications and Demonstrations]
+    Polarized sunglasses exploit this principle to block horizontal glare produced by sunlight reflecting off flat surfaces such as water or roads. For an experimental demonstration of crossed polarizers and Malus's law, see \href{https://auditoires-physique.epfl.ch/experiment/265}{EPFL Demo 265}.
+\end{remark}

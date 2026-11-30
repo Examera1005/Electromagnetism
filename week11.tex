@@ -1,0 +1,285 @@
+\section{Week 11 -- Electromagnetic Radiation and Retarded Potentials}
+
+\subsection{Electromagnetic Potentials and Gauge Invariance}
+
+In time-dependent electrodynamics, Maxwell's equations couple the electric field $\bm{E}(\bm{r}, t)$ and the magnetic field $\bm{B}(\bm{r}, t)$:
+\begin{align}
+\div \bm{E} &= \frac{\rho}{\varepsilon_0}, \label{eq:gauss_e} \\
+\div \bm{B} &= 0, \label{eq:gauss_b} \\
+\curl \bm{E} &= -\pdv{\bm{B}}{t}, \label{eq:faraday} \\
+\curl \bm{B} &= \mu_0 \bm{J} + \mu_0 \varepsilon_0 \pdv{\bm{E}}{t}. \label{eq:ampere_maxwell}
+\end{align}
+
+Since $\div \bm{B} = 0$ holds universally, we can express the magnetic field in terms of a vector potential $\bm{A}(\bm{r}, t)$:
+\begin{equation}
+\bm{B} = \curl \bm{A}.
+\end{equation}
+Substituting this into Faraday's law \eqref{eq:faraday} yields:
+\begin{equation}
+\curl \left( \bm{E} + \pdv{\bm{A}}{t} \right) = \bm{0},
+\end{equation}
+which implies that the quantity in parentheses can be written as the gradient of a scalar potential $\Phi(\bm{r}, t)$:
+\begin{equation}
+\bm{E} = -\grad \Phi - \pdv{\bm{A}}{t}.
+\end{equation}
+
+\begin{definition}{Gauge Transformation}{gauge_transformation}
+The physical fields $\bm{E}$ and $\bm{B}$ remain invariant under the gauge transformations:
+\begin{align}
+\bm{A}'(\bm{r}, t) &= \bm{A}(\bm{r}, t) + \grad \Lambda(\bm{r}, t), \\
+\Phi'(\bm{r}, t) &= \Phi(\bm{r}, t) - \pdv{\Lambda}{t}(\bm{r}, t),
+\end{align}
+where $\Lambda(\bm{r}, t)$ is any arbitrary scalar gauge function.
+\end{definition}
+
+To uncouple the wave equations for $\Phi$ and $\bm{A}$, we impose a gauge condition. In electrodynamics and radiation theory, the most convenient choice is the \textbf{Lorenz gauge condition}.
+
+\begin{definition}{Lorenz Gauge Condition}{lorenz_gauge}
+The Lorenz gauge condition imposes the constraint:
+\begin{equation}
+\div \bm{A} + \frac{1}{c^2} \pdv{\Phi}{t} = 0,
+\end{equation}
+where $c = 1/\sqrt{\mu_0 \varepsilon_0}$ is the speed of light in vacuum.
+\end{definition}
+
+\begin{theorem}{Lorenz Gauge Inhomogeneous Wave Equations}{lorenz_wave_eq}
+Under the Lorenz gauge condition, Maxwell's equations decouple into two decoupled four-dimensional inhomogeneous wave equations for the potentials:
+\begin{align}
+\nabla^2 \Phi - \frac{1}{c^2} \pdv[2]{\Phi}{t} &= -\frac{\rho}{\varepsilon_0}, \label{eq:wave_phi} \\
+\nabla^2 \bm{A} - \frac{1}{c^2} \pdv[2]{\bm{A}}{t} &= -\mu_0 \bm{J}, \label{eq:wave_a}
+\end{align}
+or compactly in terms of the d'Alembertian operator $\Box^2 \equiv \nabla^2 - \frac{1}{c^2} \pdv[2]{t}$:
+\begin{equation}
+\Box^2 \Phi = -\frac{\rho}{\varepsilon_0}, \qquad \Box^2 \bm{A} = -\mu_0 \bm{J}.
+\end{equation}
+\end{theorem}
+
+---
+
+\subsection{Retarded Potentials and Jefimenko's Equations}
+
+Because electromagnetic disturbances travel at the finite speed of light $c$, the potentials at a position $\bm{r}$ and time $t$ depend on the configuration of sources $\rho(\bm{r}', t_r)$ and $\bm{J}(\bm{r}', t_r)$ evaluated at the \textbf{retarded time} $t_r$.
+
+\begin{definition}{Retarded Time and Separation Vector}{retarded_time}
+For a source element located at position $\bm{r}'$ and an observation point at $\bm{r}$, the separation vector is $\bm{\mathcal{R}} \equiv \bm{r} - \bm{r}'$ with magnitude $\mathcal{R} = |\bm{r} - \bm{r}'|$. The retarded time $t_r$ is defined as:
+\begin{equation}
+t_r \equiv t - \frac{\mathcal{R}}{c} = t - \frac{|\bm{r} - \bm{r}'|}{c}.
+\end{equation}
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1, >={Stealth[length=6pt, width=4pt]}]
+    % Coordinate axes
+    \draw[->, thick, gray] (0,0) -- (5.5,0) node[right, black] {$y$};
+    \draw[->, thick, gray] (0,0) -- (0,4.2) node[above, black] {$z$};
+    \draw[->, thick, gray] (0,0) -- (-2,-1.5) node[below left, black] {$x$};
+    
+    % Source volume V'
+    \draw[fill=ThmColor!15, draw=ThmColor, thick, smooth cycle] 
+        plot coordinates {(1.2,1.2) (2.0,1.8) (2.4,1.0) (1.8,0.4) (1.0,0.7)};
+    \node[ThmColor] at (1.7, 1.1) {$V'$};
+    \node[scale=0.85] at (2.2, 1.6) {$\rho(\bm{r}',t_r)$};
+
+    % Points
+    \fill[black] (0,0) circle (1.5pt) node[below left] {$O$};
+    \fill[ExColor] (1.8,1.2) circle (2pt) node[above left, ExColor] {$P'(\bm{r}')$};
+    \fill[PropColor] (4.5,3.2) circle (2pt) node[above right, PropColor] {$P(\bm{r}, t)$};
+
+    % Vectors
+    \draw[->, very thick, ExColor] (0,0) -- (1.8,1.2) node[midway, above left] {$\bm{r}'$};
+    \draw[->, very thick, PropColor] (0,0) -- (4.5,3.2) node[midway, above left] {$\bm{r}$};
+    \draw[->, very thick, red!80!black, dash pattern=on 4pt off 2pt] (1.8,1.2) -- (4.5,3.2) 
+        node[midway, fill=white, inner sep=1pt] {$\bm{\mathcal{R}} = \bm{r} - \bm{r}'$};
+
+    % Propagation note
+    \node[draw=RemColor, fill=RemColor!5, rounded corners=3pt, align=center, font=\small] at (4.2, 0.8) {
+        Information propagates at $c$\\[2pt]
+        $t_r = t - \frac{|\bm{r} - \bm{r}'|}{c}$
+    };
+\end{tikzpicture}
+\caption{Geometry of localized source charges and currents producing retarded potentials at an observation point $P(\bm{r}, t)$.}
+\label{fig:retarded_geom}
+\end{figure}
+
+\begin{theorem}{Retarded Potentials}{retarded_potentials}
+The general solutions to the Lorenz gauge wave equations \eqref{eq:wave_phi} and \eqref{eq:wave_a} satisfying causality are the \textbf{retarded potentials}:
+\begin{align}
+\Phi(\bm{r}, t) &= \frac{1}{4\pi\varepsilon_0} \int_{V'} \frac{\rho(\bm{r}', t_r)}{|\bm{r} - \bm{r}'|} \, d^3r', \label{eq:retarded_phi} \\
+\bm{A}(\bm{r}, t) &= \frac{\mu_0}{4\pi} \int_{V'} \frac{\bm{J}(\bm{r}', t_r)}{|\bm{r} - \bm{r}'|} \, d^3r'. \label{eq:retarded_a}
+\end{align}
+\end{theorem}
+
+Direct differentiation of the retarded potentials with respect to space and time leads to \textbf{Jefimenko's Equations} for the electric and magnetic fields:
+\begin{align}
+\bm{E}(\bm{r}, t) &= \frac{1}{4\pi\varepsilon_0} \int_{V'} \left[ \frac{\rho(\bm{r}', t_r)}{\mathcal{R}^2} \hat{\bm{\mathcal{R}}} + \frac{\dot{\rho}(\bm{r}', t_r)}{c \mathcal{R}} \hat{\bm{\mathcal{R}}} - \frac{\dot{\bm{J}}(\bm{r}', t_r)}{c^2 \mathcal{R}} \right] d^3r', \\
+\bm{B}(\bm{r}, t) &= \frac{\mu_0}{4\pi} \int_{V'} \left[ \frac{\bm{J}(\bm{r}', t_r)}{\mathcal{R}^2} + \frac{\dot{\bm{J}}(\bm{r}', t_r)}{c \mathcal{R}} \right] \times \hat{\bm{\mathcal{R}}} \, d^3r'.
+\end{align}
+
+---
+
+\subsection{Electromagnetic Radiation from an Oscillating Electric Dipole}
+
+Consider an ideal oscillating electric dipole situated at the origin along the $z$-axis, consisting of two tiny charges $\pm q(t)$ separated by a distance $d$:
+\begin{equation}
+\bm{p}(t) = p_0 \cos(\omega t) \hat{\bm{z}}, \qquad p_0 = q_0 d.
+\end{equation}
+
+In the radiation zone (far-field approximation: $r \gg d$ and $r \gg \lambda = 2\pi c / \omega$), the potential expressions simplify drastically.
+
+\begin{proposition}{Electric Dipole Radiation Fields}{dipole_fields}
+In the far-field regime ($r \gg \lambda$), the dominant radiation components of the fields are transverse to the direction of propagation $\hat{\bm{r}}$:
+\begin{align}
+\bm{A}_{\text{rad}}(\bm{r}, t) &= -\frac{\mu_0 p_0 \omega}{4\pi r} \sin\left[\omega\left(t - \frac{r}{c}\right)\right] \hat{\bm{z}}, \\
+\bm{B}_{\text{rad}}(\bm{r}, t) &= -\frac{\mu_0 p_0 \omega^2}{4\pi c} \frac{\sin\theta}{r} \sin\left[\omega\left(t - \frac{r}{c}\right)\right] \hat{\bm{\phi}}, \label{eq:b_dipole} \\
+\bm{E}_{\text{rad}}(\bm{r}, t) &= -\frac{\mu_0 p_0 \omega^2}{4\pi} \frac{\sin\theta}{r} \sin\left[\omega\left(t - \frac{r}{c}\right)\right] \hat{\bm{\theta}}. \label{eq:e_dipole}
+\end{align}
+Notice that $|\bm{E}_{\text{rad}}| = c |\bm{B}_{\text{rad}}|$ and $\bm{E}_{\text{rad}} \perp \bm{B}_{\text{rad}} \perp \hat{\bm{r}}$.
+\end{proposition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1, >={Stealth[length=5pt]}]
+    % Dipole representation
+    \draw[line width=1.5pt, ThmColor] (0,-0.6) -- (0,0.6);
+    \fill[red!80!black] (0,0.6) circle (3pt) node[above, black] {$+q(t)$};
+    \fill[blue!80!black] (0,-0.6) circle (3pt) node[below, black] {$-q(t)$};
+    \draw[->, thick, ThmColor] (0,-0.4) -- (0,0.4) node[midway, right] {$\bm{p}(t)$};
+
+    % Coordinate axes
+    \draw[->, gray] (0,0) -- (4,0) node[right, black] {$y$};
+    \draw[->, gray] (0,0) -- (0,3.5) node[above, black] {$z$};
+
+    % Radiation pattern (sin^2 theta lobes)
+    \draw[very thick, ExColor, smooth, domain=0:360, samples=180] 
+        plot ({2.8*sin(\x)*sin(\x)*sin(\x)}, {2.8*sin(\x)*sin(\x)*cos(\x)});
+
+    % Annotations
+    \node[ExColor, font=\bfseries] at (2.2, 1.5) {$\langle \bm{S} \rangle \propto \sin^2\theta$};
+    \draw[->, thick, PropColor] (0,0) -- (2.0, 1.8) node[above right, PropColor] {$\hat{\bm{r}}$};
+    \draw[->, thick, PropColor] (0.5,0) arc (0:42:0.5);
+    \node[PropColor] at (0.7,0.3) {$\theta$};
+
+    % Zero radiation along axis label
+    \draw[<-, thick, darkgray] (0, 2.7) -- (0.8, 2.7) node[right, darkgray] {Zero radiation along dipole axis ($\theta = 0, \pi$)};
+\end{tikzpicture}
+\caption{Polar pattern of power density radiated by an oscillating electric dipole, exhibiting characteristic $\sin^2\theta$ donut-shaped symmetry.}
+\label{fig:dipole_pattern}
+\end{figure}
+
+\begin{theorem}{Radiated Power and Larmor Dipole Formula}{larmor_dipole}
+The instantaneous Poynting vector in the far field is:
+\begin{equation}
+\bm{S}_{\text{rad}} = \frac{1}{\mu_0} (\bm{E}_{\text{rad}} \times \bm{B}_{\text{rad}}) = \frac{\mu_0 p_0^2 \omega^4}{16\pi^2 c} \frac{\sin^2\theta}{r^2} \sin^2\left[\omega\left(t - \frac{r}{c}\right)\right] \hat{\bm{r}}.
+\end{equation}
+Time-averaging over a complete cycle ($\langle \sin^2(\omega t_r) \rangle = \frac{1}{2}$) gives:
+\begin{equation}
+\langle \bm{S} \rangle = \frac{\mu_0 p_0^2 \omega^4}{32\pi^2 c} \frac{\sin^2\theta}{r^2} \hat{\bm{r}}.
+\end{equation}
+Integrating $\langle \bm{S} \rangle$ over a closed sphere of radius $r$ yields the total average power radiated:
+\begin{equation}
+P = \oint \langle \bm{S} \rangle \cdot d\bm{a} = \frac{\mu_0 p_0^2 \omega^4}{12\pi c} = \frac{p_0^2 \omega^4}{12\pi \varepsilon_0 c^3}.
+\end{equation}
+\end{theorem}
+
+---
+
+\subsection{Magnetic Dipole and Electric Quadrupole Radiation}
+
+For a current loop carrying an oscillating current $I(t) = I_0 \cos(\omega t)$ enclosing an area $S$, the magnetic dipole moment is $\bm{m}(t) = m_0 \cos(\omega t) \hat{\bm{z}}$ where $m_0 = I_0 S$.
+
+\begin{proposition}{Magnetic Dipole Radiation}{mag_dipole_rad}
+The radiation fields for an oscillating magnetic dipole in the far field are:
+\begin{align}
+\bm{E}_{\text{rad}}(\bm{r}, t) &= \frac{\mu_0 m_0 \omega^2}{4\pi c} \frac{\sin\theta}{r} \sin\left[\omega\left(t - \frac{r}{c}\right)\right] \hat{\bm{\phi}}, \\
+\bm{B}_{\text{rad}}(\bm{r}, t) &= -\frac{\mu_0 m_0 \omega^2}{4\pi c^2} \frac{\sin\theta}{r} \sin\left[\omega\left(t - \frac{r}{c}\right)\right] \hat{\bm{\theta}}.
+\end{align}
+The total average power radiated by a magnetic dipole is:
+\begin{equation}
+P_{\text{mag}} = \frac{\mu_0 m_0^2 \omega^4}{12\pi c^3}.
+\end{equation}
+\end{proposition}
+
+\begin{remark}[Comparison of Electric and Magnetic Dipole Power]
+For source dimensions $d$ on the order of the source size, the ratio of radiated powers is:
+\begin{equation}
+\frac{P_{\text{mag}}}{P_{\text{elec}}} \sim \left( \frac{d}{\lambda} \right)^2 \ll 1.
+\end{equation}
+Thus, electric dipole radiation typically dominates magnetic dipole and electric quadrupole radiation unless the electric dipole moment vanishes due to symmetry.
+\end{remark}
+
+---
+
+\subsection{Radiation from Accelerating Point Charges}
+
+When a point charge $q$ accelerates, field lines undergo a topological bending (kink) that propagates outward at speed $c$, detaching energy from the charge.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0, >={Stealth[length=5pt]}]
+    % Outer shell (r = c*t)
+    \draw[thick, dashed, gray] (0,0) circle (3.0);
+    \draw[thick, dashed, gray] (0.8,0) circle (2.0);
+
+    % Charge positions
+    \fill[black] (0,0) circle (2pt) node[below left] {$q(t=0)$};
+    \fill[red!80!black] (0.8,0) circle (2.5pt) node[below right, red!80!black] {$q(t=\Delta t)$};
+
+    % Straight inner lines
+    \foreach \ang in {30, 60, 120, 150, 210, 240, 300, 330} {
+        \draw[thick, ThmColor] (0.8,0) -- ({0.8 + 2.0*cos(\ang)}, {2.0*sin(\ang)});
+    }
+    
+    % Straight outer lines
+    \foreach \ang in {30, 60, 120, 150, 210, 240, 300, 330} {
+        \draw[thick, ThmColor] ({3.0*cos(\ang)}, {3.0*sin(\ang)}) -- ({3.8*cos(\ang)}, {3.8*sin(\ang)});
+    }
+
+    % Kinks in shell region
+    \foreach \ang in {30, 60, 120, 150, 210, 240, 300, 330} {
+        \draw[very thick, red!80!black] ({0.8 + 2.0*cos(\ang)}, {2.0*sin(\ang)}) -- ({3.0*cos(\ang)}, {3.0*sin(\ang)});
+    }
+
+    \node[red!80!black, font=\bfseries] at (2.4, 2.5) {Transverse Kink ($E_\perp \propto a$)};
+    \draw[->, thick, PropColor] (0,0) -- (3.0, 0) node[midway, above] {$c \, t$};
+\end{tikzpicture}
+\caption{Propagation of an electric field kink produced by a point charge decelerating/accelerating during time interval $\Delta t$.}
+\label{fig:kink_model}
+\end{figure}
+
+For a charge moving with non-relativistic velocity ($v \ll c$) and acceleration $\bm{a} = \dot{\bm{v}}$, the electromagnetic fields evaluated at retarded position reduce to:
+\begin{align}
+\bm{E}_{\text{rad}}(\bm{r}, t) &= \frac{q}{4\pi\varepsilon_0 c^2 \mathcal{R}} \left[ \hat{\bm{\mathcal{R}}} \times (\hat{\bm{\mathcal{R}}} \times \bm{a}) \right], \\
+\bm{B}_{\text{rad}}(\bm{r}, t) &= \frac{1}{c} \left[ \hat{\bm{\mathcal{R}}} \times \bm{E}_{\text{rad}} \right].
+\end{align}
+
+\begin{theorem}{Larmor Formula for Point Charges}{larmor_formula}
+The total instantaneous power radiated by a non-relativistically accelerating point charge is given by the \textbf{Larmor Formula}:
+\begin{equation}
+P = \frac{\mu_0 q^2 a^2}{6\pi c} = \frac{q^2 a^2}{6\pi \varepsilon_0 c^3}.
+\end{equation}
+\end{theorem}
+
+---
+
+\subsection{Examples and Applications}
+
+\begin{example}[Radiation Resistance of a Short Dipole Antenna]
+Consider a thin center-fed dipole antenna of length $d \ll \lambda$ carrying a spatially uniform current $I(t) = I_0 \cos(\omega t)$.
+\begin{enumerate}
+    \item The total average radiated power is related to the dipole moment $p_0 = q_0 d = \frac{I_0 d}{\omega}$:
+    \begin{equation}
+    P = \frac{\mu_0 (I_0 d / \omega)^2 \omega^4}{12\pi c} = \frac{\mu_0 I_0^2 \omega^2 d^2}{12\pi c} = \frac{\pi \eta_0 I_0^2}{3} \left( \frac{d}{\lambda} \right)^2,
+    \end{equation}
+    where $\eta_0 = \sqrt{\mu_0 / \varepsilon_0} \approx 377\,\Omega$ is the impedance of free space.
+    \item Equating this power loss to an equivalent ohmic dissipation $P = \frac{1}{2} I_0^2 R_{\text{rad}}$ gives the \textbf{radiation resistance}:
+    \begin{equation}
+    R_{\text{rad}} = \frac{2\pi \eta_0}{3} \left( \frac{d}{\lambda} \right)^2 = 80 \pi^2 \left( \frac{d}{\lambda} \right)^2 \, [\Omega].
+    \end{equation}
+\end{enumerate}
+\end{example}
+
+\begin{remark}[Rayleigh Scattering and Blue Sky]
+When sunlight hits air molecules (nitrogen and oxygen), the electric field of the light induces an oscillating dipole moment $\bm{p}(t) = \alpha \bm{E}_0 \cos(\omega t)$ in the molecules.
+Since the radiated power varies as $\omega^4 \propto 1/\lambda^4$, blue light ($\lambda \approx 400\,\text{nm}$) is scattered approximately $(700/400)^4 \approx 9.4$ times more intensely than red light ($\lambda \approx 700\,\text{nm}$), causing the sky to appear blue.
+\end{remark}
